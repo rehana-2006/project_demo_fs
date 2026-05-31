@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job4Hope - Admin Dashboard</title>
+    <link rel="stylesheet" href="/style/admin.css" />
+    <link rel="icon" href="/assets/logo.png" />
+  <link rel="stylesheet" href="../style/nav.css" />
+</head>
+
+<body>
+    <div class="admin-nav">
+        <h1>👑 Job4Hope Admin Panel</h1>
+        <div>Admin User | <a href="./sign_in.html" style="color: white; text-decoration: none;">Logout</a></div>
+    </div>
+
+    <div class="admin-content-wrapper">
+        <div class="sidebar">
+            <button class="tab active" onclick="showAdminSection('overview', this)">Dashboard Overview</button>
+            <button class="tab" onclick="showAdminSection('users', this)">User Management</button>
+            <button class="tab" onclick="showAdminSection('tracking', this)">Job & Enrollment Tracking</button>
+            <button class="tab" onclick="showAdminSection('content', this)">Content & Settings</button>
+        </div>
+
+        <div class="main-content">
+
+            <div id="overview-section" class="section active">
+                <h2>Dashboard Overview</h2>
+
+                <div class="alert-row">
+                    🔔 Critical Alerts: 5 New Partner Registrations | 3 Pending Job Approvals | 1 Child Protection
+                    Incident Report
+                </div>
+
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <h4>Total Parents Registered</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #1f3a69;">1,250</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Jobs Currently Active</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #1f3a69;">84</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Children Enrolled in Programs</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #1f3a69;">412</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Pending Verifications</h4>
+                        <p style="font-size: 2em; font-weight: bold; color: #dc3545;">5</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="users-section" class="section">
+                <h2>User Management & Verification</h2>
+
+                <div class="stat-card">
+                    <h4>Pending Partner Registrations (Verification Required)</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name / Org</th>
+                                <th>Type</th>
+                                <th>Submitted</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>City Education Trust</td>
+                                <td>Educational Partner</td>
+                                <td>2 days ago</td>
+                                <td>
+                                    <button class="btn-action-small">View Docs</button>
+                                    <button class="btn-action-small">Approve</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>QuickClean Services</td>
+                                <td>Hiring Team</td>
+                                <td>4 days ago</td>
+                                <td>
+                                    <button class="btn-action-small">View Docs</button>
+                                    <button class="btn-action-small btn-reject">Reject</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Parents Needing Education Placement Review</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Parent Name</th>
+                                <th>Child Status</th>
+                                <th>Skills</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Priya Sharma</td>
+                                <td>Sita (Age 14) - Needs Re-enrollment</td>
+                                <td>Cooking, Childcare</td>
+                                <td><button class="btn-action-small">View Profile</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tracking-section" class="section">
+                <h2>Job & Enrollment Tracking</h2>
+
+                <div class="stat-card">
+                    <h4>Active Job Listings by Partner</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Job Title</th>
+                                <th>Partner</th>
+                                <th>Applicants</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Community Kitchen Cook</td>
+                                <td>Save the Children</td>
+                                <td>12</td>
+                                <td><span style="color: green; font-weight: bold;">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td>Tailoring Trainer</td>
+                                <td>Bal Raksha Bharat</td>
+                                <td>7</td>
+                                <td><span style="color: orange; font-weight: bold;">Reviewing</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Program Enrollment Status</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Child Name</th>
+                                <th>Program</th>
+                                <th>Partner</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Rohan Sharma</td>
+                                <td>Summer Literacy Camp</td>
+                                <td>City Education Trust</td>
+                                <td><span style="color: blue; font-weight: bold;">Enrolled</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="content-section" class="section">
+                <h2>Content & Settings</h2>
+
+                <div class="stat-card">
+                    <h4>Manage Skill Categories</h4>
+                    <p>Add, remove, or edit the core skill categories available on the Parent registration form.</p>
+                    <button class="btn-action-small" style="background-color: #007bff;">Edit Skills</button>
+                </div>
+
+                <div class="stat-card">
+                    <h4>Child Protection Incidents</h4>
+                    <p>Review and action any incident reports filed via the Report Incident page (1 pending).</p>
+
+                    <a href="./review_incident_report.html" class="btn-action-small"
+                        style="background-color: #dc3545; text-decoration: none;">
+                        Review Reports (1 Pending)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

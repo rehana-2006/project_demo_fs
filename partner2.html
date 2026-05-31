@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildProtect - Empowering Parents, Protecting Children</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #000;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-login {
+            background: none;
+            border: none;
+            color: #555;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-register {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f0ff 0%, #e8e0f5 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1a1a1a;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #555;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Partners Section */
+        .partners-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .partner-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: box-shadow 0.3s;
+        }
+
+        .partner-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .partner-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .partner-icon {
+            width: 50px;
+            height: 50px;
+            background: #1a1a1a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .partner-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .partner-info a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .partner-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .focus-areas {
+            margin-bottom: 1rem;
+        }
+
+        .focus-areas h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .tag {
+            background: #f5f5f5;
+            padding: 0.3rem 0.7rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            color: #333;
+        }
+
+        .impact-box {
+            background: #f8f8f8;
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .impact-box h4 {
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+            color: #666;
+        }
+
+        .impact-box p {
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        .programs-list {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .programs-list li {
+            padding: 0.2rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .programs-list li:before {
+            content: "•";
+            margin-right: 0.5rem;
+            color: #333;
+        }
+
+        .learn-more {
+            display: block;
+            text-align: center;
+            padding: 0.7rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #333;
+            transition: background 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .learn-more:hover {
+            background: #f5f5f5;
+        }
+
+        /* Collaboration Section */
+        .collaboration-section {
+            padding: 4rem 2rem;
+            background: #f9f9f9;
+        }
+
+        .collaboration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .collab-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .collab-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .collab-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .key-partners h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 4rem 2rem;
+            background: white;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .benefit-icon.blue {
+            background: #e3f2ff;
+            color: #0066cc;
+        }
+
+        .benefit-icon.green {
+            background: #e8f8f0;
+            color: #00aa66;
+        }
+
+        .benefit-icon.purple {
+            background: #f3e8ff;
+            color: #9933ff;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1a1a1a;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            padding: 1rem 2rem;
+            border: 2px solid white;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #f9f9f9;
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #000;
+        }
+
+        .emergency-info {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .emergency-info h4 {
+            margin-bottom: 0.8rem;
+        }
+
+        .emergency-info p {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">♥</div>
+                <div class="logo-text">
+                    <h1>ChildProtect</h1>
+                    <p>Empowering Parents, Protecting Children</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#parents">For Parents</a></li>
+                <li><a href="#ngos">For NGOs/Employers</a></li>
+                <li><a href="#protection">Child Protection</a></li>
+                <li><a href="#report">Report Incident</a></li>
+                <li><a href="#partners">Our Partners</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login">Login</button>
+                <button class="btn-register">Register</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Collaborating for a Child Labour-Free Future</h2>
+            <p>Your initiative can help families find safe work and protect children's rights when thoughtfully connected with existing NGOs and local organizations to maximize impact.</p>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Partner Organizations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">♥</div>
+                    <div class="stat-number">50,000+</div>
+                    <div class="stat-label">Families Supported</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📍</div>
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">States Covered</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Children in School</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section" id="partners">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Valued NGO Partners</h2>
+                <p>Working together with leading organizations to create sustainable solutions for ending child labour and empowering families.</p>
+            </div>
+
+            <div class="partners-grid">
+                <!-- Save the Children -->
+                <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-icon">♥</div>
+                        <div class="partner-info">
+                            <h3>Save the Children</h3>
+                            <a href="#">savethechildren.org</a>
+                        </div>
+                    </div>
+                    <p class="partner-description">Provides education and support for disadvantaged families, working to ensure every child has access to quality education and protection from exploitation.</p>
+                    <div class="focus-areas">
+                        <h4>Focus Areas:</h4>
+                        <div class="tags">
+                            <span class="tag">Education</span>
+                            <span class="tag">Child Protection</span>
+                            <span class="tag">Family Support</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>🧑 Impact:</h4>
+                        <p>Reached 25 million children worldwide in 2023</p>
+                    </div>
+                    <h4>Key Programs:</h4>
+                    <ul class="programs-list">
+                        <li>School Feeding Programs</li>
+                        <li>Parent Skill Development</li>
+                        <li>Child Protection Services</li>
+                    </ul>
+                    <a href="#" class="learn-more">🔗 Learn More</a>
+                </div>
+
+                <!-- Bal Raksha Bharat -->
+                <!-- <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-icon">👥</div>
+                        <div class="partner-info">
+                            <h3>Bal Raksha Bharat</h3>
+                            <a href="#">balrakshabharat.org</a>
+                        </div>
+                    </div>
+                    <p class="partner-description">Trains parents in vocational skills and helps transition children out of labour into education through comprehensive family support programs.</p>
+                    <div class="focus-areas">
+                        <h4>Focus Areas:</h4>
+                        <div class="tags">
+                            <span class="tag">Vocational Training</span>
+                            <span class="tag">Child Rehabilitation</span>
+                            <span class="tag">Community Development</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>🧑 Impact:</h4>
+                        <p>Rehabilitated 50,000+ child labourers in India</p>
+                    </div>
+                    <h4>Key Programs:</h4>
+                    <ul class="programs-list">
+                        <li>Skill Training Centers</li>
+                        <li>Child Education Support</li>
+                        <li>Livelihood Programs</li>
+                    </ul>
+                    <a href="#" class="learn-more">🔗 Learn More</a>
+                </div> -->
+
+                <!-- Global March Against Child Labor -->
+                <!-- <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-icon">🌍</div>
+                        <div class="partner-info">
+                            <h3>Global March Against Child Labor</h3>
+                            <a href="#">globalmarch.org</a>
+                        </div>
+                    </div>
+                    <p class="partner-description">Focuses on community empowerment, education, and protection services to eliminate child labour through advocacy and direct intervention.</p>
+                    <div class="focus-areas">
+                        <h4>Focus Areas:</h4>
+                        <div class="tags">
+                            <span class="tag">Advocacy</span>
+                            <span class="tag">Community Empowerment</span>
+                            <span class="tag">Policy Change</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>🧑 Impact:</h4>
+                        <p>Active in 140+ countries globally</p>
+                    </div>
+                    <h4>Key Programs:</h4>
+                    <ul class="programs-list">
+                        <li>Community Mobilization</li>
+                        <li>Policy Advocacy</li>
+                        <li>Legal Support</li>
+                    </ul>
+                    <a href="#" class="learn-more">🔗 Learn More</a>
+                </div> -->
+
+                <!-- UNICEF -->
+                <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-icon">🛡</div>
+                        <div class="partner-info">
+                            <h3>UNICEF</h3>
+                            <a href="#">unicef.org</a>
+                        </div>
+                    </div>
+                    <p class="partner-description">Focuses on community empowerment, education, and protection services, working with governments to strengthen child protection systems.</p>
+                    <div class="focus-areas">
+                        <h4>Focus Areas:</h4>
+                        <div class="tags">
+                            <span class="tag">Education</span>
+                            <span class="tag">Protection Systems</span>
+                            <span class="tag">Emergency Response</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>🧑 Impact:</h4>
+                        <p>Supports 190+ countries with child protection</p>
+                    </div>
+                    <h4>Key Programs:</h4>
+                    <ul class="programs-list">
+                        <li>Education for All</li>
+                        <li>Child Protection Systems</li>
+                        <li>Social Protection</li>
+                    </ul>
+                    <a href="#" class="learn-more">🔗 Learn More</a>
+                </div>
+
+                <!-- CRY -->
+                <div class="partner-card">
+                    <div class="partner-header">
+                        <div class="partner-icon">📖</div>
+                        <div class="partner-info">
+                            <h3>CRY (Child Rights and You)</h3>
+                            <a href="#">cry.org</a>
+                        </div>
+                    </div>
+                    <p class="partner-description">Works to prevent child labour through advocacy and rehabilitation, focusing on changing mindsets and creating sustainable solutions.</p>
+                    <div class="focus-areas">
+                        <h4>Focus Areas:</h4>
+                        <div class="tags">
+                            <span class="tag">Child Rights</span>
+                            <span class="tag">Advocacy</span>
+                            <span class="tag">Rehabilitation</span>
+                        </div>
+                    </div>
+                    <div class="impact-box">
+                        <h4>🧑 Impact:</h4>
+                        <p>Impacted 3+ million children in India</p>
+                    </div>
+                    <h4>Key Programs:</h4>
+                    <ul class="programs-list">
+                        <li>Rights Education</li>
+                        <li>Community Intervention</li>
+                        <li>Policy Advocacy</li>
+                    </ul>
+                    <a href="#" class="learn-more">🔗 Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collaboration Section -->
+    <section class="collaboration-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How We Collaborate</h2>
+                <p>Our partnership model focuses on four key areas to maximize impact for families and children</p>
+            </div>
+
+            <div class="collaboration-grid">
+                <div class="collab-card">
+                    <h3>Job Placement Programs</h3>
+                    <p>Partners post verified job opportunities on our platform, ensuring fair wages and dignified work for parents.</p>
+                    <div class="focus-areas">
+                        <h4>Key Partners:</h4>
+                        <div class="tags">
+                            <span class="tag">Save the Children</span>
+                            <span class="tag">Bal Raksha Bharat</span>
+                            <span class="tag">Local NGOs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collab-card">
+                    <h3>Skill Development Initiatives</h3>
+                    <p>Joint training programs to enhance parent skills in cooking, tailoring, handicrafts, and other vocational areas.</p>
+                    <div class="focus-areas">
+                        <h4>Key Partners:</h4>
+                        <div class="tags">
+                            <span class="tag">UNICEF</span>
+                            <span class="tag">CRY</span>
+                            <span class="tag">Skill Development Centers</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collab-card">
+                    <h3>Child Education Support</h3>
+                    <p>Ensuring children stay in school through scholarships, supplies, and monitoring programs.</p>
+                    <div class="focus-areas">
+                        <h4>Key Partners:</h4>
+                        <div class="tags">
+                            <span class="tag">All Partners</span>
+                            <span class="tag">Government Schools</span>
+                            <span class="tag">Education NGOs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- <div class="collab-card">
+                    <h3>Family Counseling Services</h3>
+                    <p>Providing support to families transitioning away from child labour through counseling and guidance.</p>
+                    <div class="focus-areas">
+                        <h4>Key Partners:</h4>
+                        <div class="tags">
+                            <span class="tag">UNICEF</span>
+                            <span class="tag">CRY</span>
+                            <span class="tag">Community Health Centers</span>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Partnership Benefits</h2>
+                <p>Why organizations choose to partner with us in the fight against child labour</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon blue">👥</div>
+                    <h3>Expanded Reach</h3>
+                    <p>Access to our network of skilled parents and families looking for dignified work opportunities.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon green">🛡</div>
+                    <h3>Verified Impact</h3>
+                    <p>Track and measure the real impact of your programs on reducing child labour and supporting education.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon purple">🌍</div>
+                    <h3>Collaborative Network</h3>
+                    <p>Join a coalition of organizations working together to create systemic change and lasting solutions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Become a Partner</h2>
+            <p>Join our mission to end child labour by providing meaningful work opportunities to parents and ensuring every child can access education and protection.</p>
+            <div class="cta-buttons">
+                <a href="#" class="btn-primary">Partnership Inquiry</a>
+                <a href="#" class="btn-secondary">Download Partnership Guide</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo-icon">♥</div>
+                        <div class="logo-text">
+                            <h1>ChildProtect</h1>
+                            <p>Empowering Parents, Protecting Children</p>
+                        </div>
+                    </div>
+                    <p>Together, we can create a future where every child has the right to education and a safe childhood. Join our mission to end child labour through skill-based employment opportunities for parents.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#parents">For Parents</a></li>
+                        <li><a href="#ngos">For NGOs/Employers</a></li>
+                        <li><a href="#protection">Child Protection</a></li>
+                        <li><a href="#report">Report Incident</a></li>
+                        <li><a href="#partners">Our Partners</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Data Security & Privacy</a></li>
+                    </ul>
+                    <div class="emergency-info">
+                        <h4>Emergency</h4>
+                        <p><strong>Child Helpline:</strong> 1098</p>
+                        <p><strong>Email:</strong> contact@childprotect.org</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 ChildProtect. All rights reserved. Building a world free from child labour.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

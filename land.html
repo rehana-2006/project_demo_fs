@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildProtect - Empowering Parents, Protecting Children</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #333;
+        }
+
+        .btn-register {
+            background: #000;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e8f3f8 0%, #f0f0f0 100%);
+            padding: 4rem 5%;
+            display: flex;
+            align-items: flex-start;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: white;
+            padding: 0.8rem 2rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #000;
+            padding: 0.8rem 2rem;
+            border: 1px solid #ddd;
+        }
+
+        /* Hero Form */
+        .hero-form-container {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+
+        .hero-form-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-form-container > p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: #f5f5f5;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #000;
+            background: white;
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .btn-create {
+            width: 100%;
+            background: #000;
+            color: white;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-create:hover {
+            background: #333;
+        }
+
+        .signin-link {
+            text-align: center;
+            color: #666;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .signin-link a {
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signin-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* How We Help Section */
+        .how-we-help {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .how-we-help h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .how-we-help > p {
+            text-align: center;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .help-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .help-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .help-icon {
+            width: 80px;
+            height: 80px;
+            background: #000;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+
+        .help-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .help-card p {
+            color: #666;
+        }
+
+        /* Featured Opportunities */
+        .featured-opportunities {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+
+        .featured-opportunities h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-opportunities > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .opportunity-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            position: relative;
+        }
+
+        .urgent-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #dc3545;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .opportunity-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .opportunity-card .org-name {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .opportunity-card .location {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .opportunity-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .opportunity-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .work-type {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .view-details {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .view-all-btn {
+            display: block;
+            margin: 2rem auto 0;
+            background: #000;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        /* Partners Section */
+        .partners {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .partners h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .partners > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .partner-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: #0a0a1a;
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .mission h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-mission {
+            background: white;
+            color: #000;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: #f9f9f9;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-about p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-emergency {
+            margin-top: 2rem;
+        }
+
+        .footer-emergency h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-emergency p {
+            color: #666;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-form-container {
+                max-width: 100%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .opportunities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Role Selection Styles */
+.role-options {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.role-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 1.5rem;
+  text-align: center;
+  background: #fafafa;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+  background: #fefefe;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.role-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.btn-role {
+  margin-top: 1rem;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-role:hover {
+  background: #333;
+}
+
+.role-footer {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.role-footer a {
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.role-footer a:hover {
+  text-decoration: underline;
+}
+
+.back-btn {
+  border: none;
+  background: none;
+  color: #000;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">♥</div>
+            <div class="logo-text">
+                <h1>Job4Hope</h1>
+                <p>Where jobs meets dream</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#parents">Parents</a></li>
+            <li><a href="#employers">hiring team</a></li>
+            <li><a href="#protection">Child Protection</a></li>
+            <li><a href="#report">Report Incident</a></li>
+            <li><a href="#partners">Partners</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#login" class="btn btn-login">Login</a>
+            <a href="#register" class="btn btn-register">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Role Selection -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h2>End Child Labour: Skill-Based Employment for Parents</h2>
+    <p>Connects parents with jobs and NGOs to secure stable income and ensure children stay in school.</p>
+    <div class="hero-buttons">
+      <a href="#opportunities" class="btn btn-primary">Find Work Now</a>
+      <a href="#protection" class="btn btn-secondary">Learn About Child Protection</a>
+    </div>
+  </div>
+
+  <!-- Role Selection / Registration Form -->
+  <div class="hero-form-container">
+    <!-- Role Selection -->
+    <div id="roleSelection">
+      <h3>Choose Your Role</h3>
+      <p>Select how you want to join our platform</p>
+
+      <div class="role-options">
+        <!-- Parent -->
+        <div class="role-card" onclick="showRegistrationForm('parent')">
+          <div class="role-icon">👤</div>
+          <h4>For Parents</h4>
+          <p>Find work opportunities, register your skills, and secure steady income for your family's future.</p>
+          <button class="btn-role">Login →</button>
+          <div class="role-footer">
+            Don't have an account? <a href="#">Sign up</a>
+          </div>
+        </div>
+
+        <!-- Employer -->
+        <div class="role-card" onclick="showRegistrationForm('employer')">
+          <div class="role-icon">🏢</div>
+          <h4>For NGOs/Employers</h4>
+          <p>Post job opportunities and connect with skilled parents to create real impact.</p>
+          <button class="btn-role">Login →</button>
+          <div class="role-footer">
+            Don't have an account? <a href="#">Contact sales</a> or <a href="#">Get free trial</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registration Form -->
+    <div id="registrationFormContainer" style="display: none;">
+      <button class="back-btn" onclick="showRoleSelection()">← Back</button>
+      <h3 id="formTitle">Create Account</h3>
+      <p id="formSubtitle">Join our platform</p>
+
+      <form id="registrationForm">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" placeholder="Minimum 6 characters" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="Your contact number">
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" placeholder="City, State">
+        </div>
+        <button type="submit" class="btn-create">Create Account</button>
+      </form>
+
+      <p class="signin-link">Already have an account? <a href="#login">Sign in here</a></p>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Hero Section with Role Selection
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>End Child Labour: Skill-Based Employment for Parents</h2>
+            <p>Connects parents with jobs and NGOs to secure stable income and ensure children stay in school.</p>
+            <div class="hero-buttons">
+                <a href="#opportunities" class="btn btn-primary">Find Work Now</a>
+                <a href="#protection" class="btn btn-secondary">Learn About Child Protection</a>
+            </div>
+        </div> -->
+
+        <!-- Role Selection -->
+        <!-- <div class="hero-form-container">
+            <div id="roleSelection">
+                <h3>Choose Your Role</h3>
+                <p>Select how you want to join our platform</p>
+
+                <div class="role-options">
+                    <div class="role-card" onclick="showRegistrationForm('parent')">
+                        <span class="role-badge">Individual</span>
+                        <div class="role-icon">👤</div>
+                        <h4>For Parents</h4>
+                        <p>Join to find work opportunities, register your skills like cooking, tailoring, cleaning and secure steady income for your family's future.</p>
+                        <button class="btn-role">Login →</button>
+                        <div class="role-footer">
+                            Don't have an account? <a href="javascript:void(0)">Sign up</a>
+                        </div>
+                    </div>
+
+                    <div class="role-card" onclick="showRegistrationForm('employer')">
+                        <span class="role-badge">Business</span>
+                        <div class="role-icon">🏢</div>
+                        <h4>For NGOs/Employers</h4>
+                        <p>Post job opportunities, connect with skilled parents, and make a real impact in ending child labour in your community.</p>
+                        <button class="btn-role">Login →</button>
+                        <div class="role-footer">
+                            Don't have an account? <a href="javascript:void(0)">Contact sales</a> or <a href="javascript:void(0)">Get free trial</a>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- Registration Form (Hidden Initially) -->
+            <!-- <div id="registrationFormContainer" style="display: none;">
+                <button class="back-btn" onclick="showRoleSelection()">← Back to role selection</button>
+                
+                <h3 id="formTitle">Create Account</h3>
+                <p id="formSubtitle">Join our platform</p>
+
+                <form id="registrationForm">
+                    <input type="hidden" id="selectedRole" value="">
+
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password *</label>
+                        <input type="password" placeholder="Minimum 6 characters" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="Your contact number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" placeholder="City, State"> -->
+                    <!-- </div>
+
+                    <button type="submit" class="btn-create">Create Account</button>
+                </form>
+
+                <p class="signin-link">
+                    Already have an account? <a href="#login">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Hero Section with Registration Form -->
+    <!-- <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>End Child Labour: Skill-Based Employment for Parents</h2>
+            <p>Connects parents with jobs and NGOs to secure stable income and ensure children stay in school.</p>
+            <div class="hero-buttons">
+                <a href="#opportunities" class="btn btn-primary">Find Work Now</a>
+                <a href="#protection" class="btn btn-secondary">Learn About Child Protection</a>
+            </div>
+        </div> -->
+
+        <!-- Registration Form -->
+        <!-- <div class="hero-form-container">
+            <h3>Create Account</h3>
+            <p>Join our platform to connect with work opportunities or find skilled parents</p>
+
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label>I am registering as *</label>
+                    <select id="userType" required>
+                        <option value="">Select your role</option>
+                        <option value="parent">Parent seeking work</option>
+                        <option value="employer">NGO / Employer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div> -->
+<!-- 
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" placeholder="Minimum 6 characters" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Your contact number">
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" placeholder="City, State">
+                </div>
+
+                <button type="submit" class="btn-create">Create Account</button>
+            </form>
+
+            <p class="signin-link">
+                Already have an account? <a href="#login">Sign in here</a>
+            </p>
+        </div>
+    </section> -->
+
+    <!-- How We Help Section -->
+    <section class="how-we-help">
+        <h2>How We Help</h2>
+        <p>We bridge the gap between skilled parents and organisations offering work opportunities, directly addressing financial pressures and supporting children's education.</p>
+        
+        <div class="help-cards">
+            <div class="help-card">
+                <div class="help-icon">👥</div>
+                <h3>Parents Register Skills</h3>
+                <p>Parents enroll through their skills like cooking, tailoring, cleaning.</p>
+            </div>
+            <div class="help-card">
+                <div class="help-icon">💼</div>
+                <h3>Find Job Opportunities</h3>
+                <p>Discover local jobs, NGO works, or temporary assignments for daily, weekly, or monthly income.</p>
+            </div>
+            <div class="help-card">
+                <div class="help-icon">🎓</div>
+                <h3>Children Thrive</h3>
+                <p>Support your children's education and well-being, keeping them out of child labour.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Opportunities -->
+    <section class="featured-opportunities" id="opportunities">
+        <h2>Featured Opportunities</h2>
+        <p>Urgent and popular job listings from verified NGOs and employers</p>
+        
+        <div class="opportunities-grid">
+            <div class="opportunity-card">
+                <span class="urgent-badge">Urgent</span>
+                <h3>Community Kitchen Cook</h3>
+                <p class="org-name">Save the Children</p>
+                <p class="location">📍 Mumbai, Maharashtra</p>
+                <div class="opportunity-tags">
+                    <span class="tag">Cooking</span>
+                    <span class="tag">Food Safety</span>
+                </div>
+                <div class="opportunity-footer">
+                    <span class="work-type">Monthly Work</span>
+                    <a href="#details" class="view-details">View Details →</a>
+                </div>
+            </div>
+
+            <div class="opportunity-card">
+                <h3>Tailoring Trainer</h3>
+                <p class="org-name">Bal Raksha Bharat</p>
+                <p class="location">📍 Delhi, India</p>
+                <div class="opportunity-tags">
+                    <span class="tag">Tailoring</span>
+                    <span class="tag">Teaching</span>
+                </div>
+                <div class="opportunity-footer">
+                    <span class="work-type">Weekly Work</span>
+                    <a href="#details" class="view-details">View Details →</a>
+                </div>
+            </div>
+
+            <div class="opportunity-card">
+                <span class="urgent-badge">Urgent</span>
+                <h3>Cleaning Services</h3>
+                <p class="org-name">Local NGO</p>
+                <p class="location">📍 Pune, Maharashtra</p>
+                <div class="opportunity-tags">
+                    <span class="tag">Cleaning</span>
+                    <span class="tag">Organization</span>
+                </div>
+                <div class="opportunity-footer">
+                    <span class="work-type">Daily Work</span>
+                    <a href="#details" class="view-details">View Details →</a>
+                </div>
+            </div>
+        </div>
+
+        <a href="#all-opportunities" class="btn view-all-btn">View All Opportunities →</a>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners" id="partners">
+        <h2>Trusted Partners</h2>
+        <p>Working with leading NGOs and organizations to maximize impact</p>
+        
+        <div class="partners-grid">
+            <div class="partner-card">Save the Children</div>
+            <div class="partner-card">Bal Raksha Bharat</div>
+            <div class="partner-card">UNICEF</div>
+            <div class="partner-card">CRY</div>
+            <div class="partner-card">Global March Against Child Labor</div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <h2>Join Our Mission</h2>
+        <p>Together, we can create a future where every child has the right to education and a safe childhood.</p>
+        <a href="#protection" class="btn btn-mission">🛡️ Learn More About Child Protection</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="logo">
+                    <div class="logo-icon">♥</div>
+                    <div class="logo-text">
+                        <h3>ChildProtect</h3>
+                        <p>Empowering Parents, Protecting Children</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem;">Together, we can create a future where every child has the right to education and a safe childhood. Join our mission to end child labour through skill-based employment opportunities for parents.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#parents">Parents</a></li>
+                    <li><a href="#employers">Hiring team</a></li>
+                    <li><a href="#protection">Child Protection</a></li>
+                    <li><a href="#report">Report Incident</a></li>
+                    <li><a href="#partners">Partners</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#data">Data Security & Privacy</a></li>
+                </ul>
+                <div class="footer-emergency">
+                    <h4>Emergency</h4>
+                    <p>Child Helpline: <strong>1098</strong></p>
+                    <p>Email: <strong>contact@childprotect.org</strong></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 ChildProtect. All rights reserved. Building a world free from child labour.</p>
+        </div>
+    </footer>
+
+    <!-- <script>
+        // Form submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const userType = document.getElementById('userType').value;
+            if (!userType) {
+                alert('Please select your role (Parent or NGO/Employer)');
+                return;
+            }
+            alert('Registration form submitted! (This is a demo)');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script> -->
+    <script>
+  function showRegistrationForm(role) {
+    document.getElementById("roleSelection").style.display = "none";
+    document.getElementById("registrationFormContainer").style.display = "block";
+
+    const formTitle = document.getElementById("formTitle");
+    const formSubtitle = document.getElementById("formSubtitle");
+
+    if (role === "parent") {
+      formTitle.textContent = "Join as Parent";
+      formSubtitle.textContent = "Find jobs and support your family";
+    } else {
+      formTitle.textContent = "Join as Employer / NGO";
+      formSubtitle.textContent = "Post opportunities and hire parents";
+    }
+  }
+
+  function showRoleSelection() {
+    document.getElementById("roleSelection").style.display = "block";
+    document.getElementById("registrationFormContainer").style.display = "none";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job4Hope - Where Jobs Meet Dreams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #333;
+        }
+
+        .btn-register {
+            background: #000;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #e8f3f8 0%, #f0f0f0 100%);
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+        }
+
+        .hero-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: white;
+            padding: 0.8rem 2rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #000;
+            padding: 0.8rem 2rem;
+            border: 1px solid #ddd;
+        }
+
+        /* Role Selection Section */
+        .role-selection-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .role-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Hero Form */
+        .hero-form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .hero-form-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-form-container>p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Role Selection Styles */
+        #roleSelection h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        #roleSelection>p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .role-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .role-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #a4b3f3 0%, #b69bd2 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .role-card:hover::before {
+            opacity: 1;
+        }
+
+        .role-card:hover {
+            border-color: #667eea;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.2);
+            background: white;
+        }
+
+        .role-icon {
+            font-size: 64px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        /* .role-badge {
+            display: inline-block;
+            background: #000;
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        } */
+
+        .role-card h4 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #000;
+            font-weight: 600;
+        }
+
+        .role-card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            min-height: 60px;
+        }
+
+        .btn-role {
+            width: 100%;
+            background: #000;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .role-card:hover .btn-role {
+            background: #667eea;
+            transform: scale(1.02);
+        }
+
+        .role-footer {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .role-footer a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .role-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: #666;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d0d0d0;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            background: #f5f5f5;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #999;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label:hover {
+            background: #e8f3f8;
+            border-color: #667eea;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked+span {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .file-input {
+            padding: 0.6rem !important;
+            cursor: pointer;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        .btn-create {
+            width: 100%;
+            background: #000;
+            color: white;
+            padding: 0.9rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-create:hover {
+            background: #333;
+        }
+
+        .signin-link {
+            text-align: center;
+            color: #666;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .signin-link a {
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signin-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* How We Help Section */
+        .how-we-help {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .how-we-help h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .how-we-help>p {
+            text-align: center;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .help-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .help-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .help-icon {
+            width: 80px;
+            height: 80px;
+            background: #000;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+
+        .help-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .help-card p {
+            color: #666;
+        }
+
+        /* Featured Opportunities */
+        .featured-opportunities {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+
+        .featured-opportunities h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-opportunities>p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .opportunity-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            position: relative;
+        }
+
+        .urgent-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #dc3545;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .opportunity-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .opportunity-card .org-name {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .opportunity-card .location {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .opportunity-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .opportunity-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .work-type {
+            background: #f0f0f0;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .view-details {
+            color: #000;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .view-all-btn {
+            display: block;
+            margin: 2rem auto 0;
+            background: #000;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 6px;
+            width: fit-content;
+        }
+
+        /* Partners Section */
+        .partners {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .partners h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .partners>p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .partner-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* Mission Section */
+        .mission {
+            background: #0a0a1a;
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+
+        .mission h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .mission p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-mission {
+            background: white;
+            color: #000;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* Footer */
+        footer {
+            background: #f9f9f9;
+            padding: 3rem 5%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-about p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-emergency {
+            margin-top: 2rem;
+        }
+
+        .footer-emergency h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-emergency p {
+            color: #666;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-form-container {
+                max-width: 100%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .opportunities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .role-options {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                gap: 0.5rem;
+            }
+
+            .checkbox-label {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">♥</div>
+            <div class="logo-text">
+                <h1>Job4Hope</h1>
+                <p>Where jobs meets dream</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#parents">Parents</a></li>
+            <li><a href="#employers">hiring team</a></li>
+            <li><a href="#protection">Child Protection</a></li>
+            <li><a href="#report">Report Incident</a></li>
+            <li><a href="#partners">Partners</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#login" class="btn btn-login">Login</a>
+            <a href="#register" class="btn btn-register">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h2>End Child Labour: Skill-Based Employment for Parents</h2>
+            <p>Connects parents with jobs and NGOs to secure stable income and ensure children stay in school.</p>
+            <div class="hero-buttons">
+                <a href="#opportunities" class="btn btn-primary">Find Work Now</a>
+                <a href="#protection" class="btn btn-secondary">Learn About Child Protection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Role Selection Section -->
+    <section class="role-selection-section" id="register">
+        <div class="role-container">
+            <h3>Choose Your Role</h3>
+            <p>Select how you want to join our platform</p>
+
+            <div class="role-options" id="roleOptions">
+                <!-- Parent Card: Opens embedded form -->
+                <div class="role-card" onclick="toggleParentForm()" style="cursor: pointer;">
+                    <div class="role-icon">👤</div>
+                    <h4>Parent</h4>
+                    <p>Find work, register skills like cooking or tailoring, and secure steady income for your family.
+                    </p>
+                    <div style="margin-top: 5.5rem;">
+                        <button class="btn-role">Register as Parent →</button>
+                    </div>
+                    <div class="role-footer">
+                        Already registered? <a href="sign_in.html">Sign in</a>
+                    </div>
+                </div>
+
+                <!-- Organisation Card: Links to external forms -->
+                <div class="role-card">
+                    <div class="role-icon">🏢</div>
+                    <h4>Organisation</h4>
+                    <p>Partner with us. Choose your organisation type below:</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <a href="edu_form.html" class="btn-role" style="background: #1a1a1a;">
+                            Register as Educational Org →
+                            <span
+                                style="display:block; font-size: 0.75rem; font-weight: normal; opacity: 0.8;">(Schools,
+                                NGOs)</span>
+                        </a>
+
+                        <a href="recruiter_org_form.html" class="btn-role" style="background: #1a1a1a;">
+                            Register as Recruiter Org →
+                            <span
+                                style="display:block; font-size: 0.75rem; font-weight: normal; opacity: 0.8;">(Companies,
+                                Households)</span>
+                        </a>
+                    </div>
+
+                    <div class="role-footer">
+                        Already registered? <a href="sign_in.html">Sign in</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Embedded Parent Form (Hidden by default) -->
+            <div id="parentFormContainer"
+                style="display: none; max-width: 800px; margin: 2rem auto; background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                <button onclick="toggleParentForm()" class="back-btn"
+                    style="margin-bottom: 1rem; border: none; background: none; cursor: pointer; font-size: 1rem;">←
+                    Back to roles</button>
+
+                <h3 style="text-align: center; margin-bottom: 2rem;">Parent Registration</h3>
+
+                <form id="embeddedParentForm" onsubmit="handleParentSubmit(event)">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" required placeholder="Enter your name"
+                            style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" required placeholder="Enter phone number"
+                            style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+
+                    <!-- Children Information Section -->
+                    <div style="background: #f9f9f9; padding: 1.5rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                        <h4 style="margin-bottom: 1rem;">Children Information</h4>
+                        <div id="childrenContainer">
+                            <!-- Child rows will be added here -->
+                            <div class="child-row" style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                                <input type="text" placeholder="Child Name"
+                                    style="flex: 2; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                                <input type="number" placeholder="Age"
+                                    style="flex: 1; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <button type="button" onclick="addChildRow()"
+                            style="background: #000; color: #fff; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer;">+
+                            Add Another Child</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Skills (Select all that apply)</label>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+                            <label><input type="checkbox"> Cooking</label>
+                            <label><input type="checkbox"> Tailoring</label>
+                            <label><input type="checkbox"> Cleaning</label>
+                            <label><input type="checkbox"> Construction</label>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        style="width: 100%; background: #000; color: white; padding: 1rem; border: none; border-radius: 8px; font-size: 1.1rem; margin-top: 1.5rem; cursor: pointer;">Create
+                        Profile</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function toggleParentForm() {
+            var roles = document.getElementById('roleOptions');
+            var form = document.getElementById('parentFormContainer');
+
+            if (form.style.display === 'none') {
+                form.style.display = 'block';
+                roles.style.display = 'none';
+            } else {
+                form.style.display = 'none';
+                roles.style.display = 'grid'; // Restore grid layout
+            }
+        }
+
+        function addChildRow() {
+            var container = document.getElementById('childrenContainer');
+            var div = document.createElement('div');
+            div.style.cssText = "display: flex; gap: 1rem; margin-bottom: 1rem;";
+            div.innerHTML = `
+                <input type="text" placeholder="Child Name" style="flex: 2; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+                <input type="number" placeholder="Age" style="flex: 1; padding: 0.8rem; border: 1px solid #ddd; border-radius: 4px;">
+            `;
+            container.appendChild(div);
+        }
+
+        function handleParentSubmit(e) {
+            e.preventDefault();
+            alert('Parent profile created successfully!');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <section class="how-we-help">
+        <h2>How We Help</h2>
+        <p>We bridge the gap between skilled parents and organisations offering work opportunities, directly addressing
+            financial pressures and supporting children's education.</p>
+
+        <div class="help-cards">
+            <div class="help-card">
+                <div class="help-icon">👥</div>
+                <h3>Parents Register Skills</h3>
+                <p>Parents enroll through their skills like cooking, tailoring, cleaning.</p>
+            </div>
+            <div class="help-card">
+                <div class="help-icon">💼</div>
+                <h3>Find Job Opportunities</h3>
+                <p>Discover local jobs, NGO works, or temporary assignments for daily, weekly, or monthly income.</p>
+            </div>
+            <div class="help-card">
+                <div class="help-icon">🎓</div>
+                <h3>Children Thrive</h3>
+                <p>Support your children's education and well-being, keeping them out of child labour.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Opportunities -->
+    <section class="featured-opportunities" id="opportunities">
+        <h2>Featured Opportunities</h2>
+        <p>Urgent and popular job listings from verified NGOs and employers</p>
+
+        <div class="opportunities-grid">
+            <div class="opportunity-card">
+                <span class="urgent-badge">Urgent</span>
+                <h3>Community Kitchen Cook</h3>
+                <p class="org-name">Save the Children</p>
+                <p class="location">📍 Mumbai, Maharashtra</p>
+                <div class="opportunity-tags">
+                    <span class="tag">Cooking</span>
+                    <span class="tag">Food Safety</span>
+                </div>
+                <div class="opportunity-footer">
+                    <span class="work-type">Monthly Work</span>
+                    <a href="#details" class="view-details">View Details →</a>
+                </div>
+            </div>
+
+            <div class="opportunity-card">
+                <h3>Tailoring Trainer</h3>
+                <p class="org-name">Bal Raksha Bharat</p>
+                <p class="location">📍 Delhi, India</p>
+                <div class="opportunity-tags">
+                    <span class="tag">Tailoring</span>
+                    <span class="tag">Teaching</span>
+                </div>
+                <div class="opportunity-footer">
+                    <span class="work-type">Weekly Work</span>
+                    <a href="#details" class="view-details">View Details →</a>
+                </div>
+            </div>
+
+            <div class="opportunity-card">
+                <span class="urgent-badge">Urgent</span>
+                <h3>Cleaning Services</h3>
+                <p class="org-name">Local NGO</p>
+                <p class="location">📍 Pune, Maharashtra</p>
+                <div class="opportunity-tags">
+                    <span class="tag">Cleaning</span>
+                    <span class="tag">Organization</span>
+                </div>
+                <div class="opportunity-footer">
+                    <span class="work-type">Daily Work</span>
+                    <a href="#details" class="view-details">View Details →</a>
+                </div>
+            </div>
+        </div>
+
+        <a href="#all-opportunities" class="btn view-all-btn">View All Opportunities →</a>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners" id="partners">
+        <h2>Trusted Partners</h2>
+        <p>Working with leading NGOs and organizations to maximize impact</p>
+
+        <div class="partners-grid">
+            <div class="partner-card">Save the Children</div>
+            <!-- <div class="partner-card">Bal Raksha Bharat</div> -->
+            <div class="partner-card">UNICEF</div>
+            <div class="partner-card">CRY</div>
+            <div class="partner-card">Global March Against Child Labor</div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission">
+        <h2>Join Our Mission</h2>
+        <p>Together, we can create a future where every child has the right to education and a safe childhood.</p>
+        <a href="#protection" class="btn btn-mission">🛡️ Learn More About Child Protection</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="logo">
+                    <div class="logo-icon">♥</div>
+                    <div class="logo-text">
+                        <h3>ChildProtect</h3>
+                        <p>Empowering Parents, Protecting Children</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1rem;">Together, we can create a future where every child has the right to
+                    education and a safe childhood. Join our mission to end child labour through skill-based employment
+                    opportunities for parents.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#parents">Parents</a></li>
+                    <li><a href="#employers">Hiring team</a></li>
+                    <li><a href="#protection">Child Protection</a></li>
+                    <li><a href="#report">Report Incident</a></li>
+                    <li><a href="#partners">Partners</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#data">Data Security & Privacy</a></li>
+                </ul>
+                <div class="footer-emergency">
+                    <h4>Emergency</h4>
+                    <p>Child Helpline: <strong>1098</strong></p>
+                    <p>Email: <strong>contact@childprotect.org</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 ChildProtect. All rights reserved. Building a world free from child labour.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Role Selection Functions
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

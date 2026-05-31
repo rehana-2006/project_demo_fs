@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO/Employer Registration - Job4Hope</title>
+    <style>
+        /* Universal Reset and Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #f7a072;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --card-bg: white;
+            --success-color: #28a745;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--light-bg);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            color: #2c3e50;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        section {
+            padding: 4rem 5%;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-color);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+            line-height: 40px;
+            text-align: center;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo-text h1 {
+            font-size: 1.2rem;
+            margin-bottom: 0;
+        }
+
+        .logo-text p {
+            font-size: 0.7rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #555;
+            font-weight: 500;
+        }
+
+        .nav-actions .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-left: 10px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-login:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-register {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-register:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Hero Section - landfinal.html */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('hero-bg.jpg'); /* Placeholder image */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 5%;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin: 0 10px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e68e59;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        /* Role Selection / Form Wrapper - landfinal.html, hiring.html, parent.html */
+        .role-selection-section {
+            background: white;
+        }
+
+        .form-wrapper {
+            max-width: 800px;
+            margin: 6rem auto 2rem; /* Adjusted margin to account for fixed nav */
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .form-section {
+            border: 1px solid #e0e0e0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        /* Forms */
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            flex: 1;
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="tel"], input[type="email"], input[type="url"], select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .required {
+            color: red;
+            margin-left: 5px;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #777;
+            margin-top: 0.5rem;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: var(--success-color);
+            border: 1px solid #c3e6cb;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .signin-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Checkbox Group for Skills/Availability */
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            padding: 0.6rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            background: #fafafa;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin-right: 8px;
+            width: auto;
+        }
+
+        .checkbox-label:hover {
+            background: #eee;
+        }
+        
+        /* Submit Buttons */
+        .btn-submit, .btn-create {
+            display: block;
+            width: 100%;
+            padding: 0.85rem;
+            margin-top: 1rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover, .btn-create:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Landing Page Specific Cards (Not fully used here but included for consistency) */
+        .role-options {
+            display: flex;
+            gap: 30px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .role-card {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .role-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-role {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        
+        /* How We Help Section */
+        .how-we-help {
+            text-align: center;
+            background: #f0f4f8;
+        }
+
+        .help-cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 2rem;
+        }
+
+        .help-card {
+            flex-basis: 30%;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .help-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        /* Opportunities Section */
+        .featured-opportunities {
+            text-align: center;
+        }
+
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .opportunity-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-align: left;
+            position: relative;
+        }
+
+        .urgent-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: red;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .org-name {
+            font-size: 0.9rem;
+            color: #777;
+            margin: 0.2rem 0;
+        }
+        
+        .location {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .opportunity-tags .tag {
+            display: inline-block;
+            background: #e6e9f9;
+            color: var(--primary-color);
+            font-size: 0.75rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            margin-right: 5px;
+        }
+
+        .opportunity-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .work-type {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .view-all-btn {
+            margin-top: 2rem;
+            padding: 0.75rem 2rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* Partners Section */
+        .partners {
+            text-align: center;
+            background: white;
+        }
+
+        .partners-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 2rem;
+        }
+
+        .partner-card {
+            flex-basis: 150px;
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: #555;
+            opacity: 0.8;
+        }
+
+        /* Mission Section */
+        .mission {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .mission h2, .mission p {
+            color: white;
+        }
+
+        .btn-mission {
+            padding: 0.75rem 2rem;
+            background: white;
+            color: var(--primary-color);
+            border-radius: 6px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #343a40;
+            color: white;
+            padding: 3rem 5%;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #495057;
+            padding-bottom: 2rem;
+        }
+
+        .footer-about {
+            max-width: 300px;
+        }
+        
+        .footer-about .logo {
+            color: white;
+        }
+
+        .footer-about .logo-icon {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            display: block;
+            padding: 0.2rem 0;
+        }
+
+        .footer-emergency {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #495057;
+        }
+
+        .footer-emergency h4 {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        /* Responsive Adjustments (Basic) */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none; /* Hide nav links on smaller screens for simplicity */
+            }
+            nav {
+                padding: 1rem;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .role-options, .help-cards, .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .form-row {
+                flex-direction: column;
+            }
+            .form-wrapper {
+                margin-top: 5rem;
+            }
+            .help-card {
+                flex-basis: 100%;
+            }
+            .hero-buttons .btn {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">♥</div>
+            <div class="logo-text">
+                <h1>Job4Hope</h1>
+                <p>Where jobs meets dream</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#parents">Parents</a></li>
+            <li><a href="index.html#opportunities">Opportunities</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="form-wrapper">
+        <a href="index.html#register" class="back-btn">← Back to registration options</a>
+        
+        <div id="successMessage" class="success-message" style="display: none;">
+            ✓ **Success!** Your registration has been submitted and is under review. You will be notified once verified.
+        </div>
+
+        <div class="form-header">
+            <h2>NGO/Employer Registration</h2>
+            <p>Partner with us to post job opportunities and support the mission to end child labour.</p>
+        </div>
+
+        <form id="ngoRegistrationForm">
+            <div class="form-section">
+                <h3 class="section-title">🏢 Organisation Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="orgName">Organisation Name <span class="required">*</span></label>
+                        <input type="text" id="orgName" name="orgName" placeholder="Enter full name of organisation" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="orgType">Organisation Type <span class="required">*</span></label>
+                        <select id="orgType" name="orgType" required>
+                            <option value="">Select type</option>
+                            <option value="ngo">NGO</option>
+                            <option value="charity">Charity Foundation</option>
+                            <option value="social">Social Enterprise</option>
+                            <option value="government">Government Agency</option>
+                            <option value="private">Private Company (CSR)</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="description">Organisation Mission/Description <span class="required">*</span></label>
+                    <textarea id="description" name="description" placeholder="Briefly describe your mission and the impact you aim to make..." rows="4" required></textarea>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">📞 Primary Contact Details</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contactName">Contact Person Name <span class="required">*</span></label>
+                        <input type="text" id="contactName" name="contactName" placeholder="Enter full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="jobTitle">Job Title/Position <span class="required">*</span></label>
+                        <input type="text" id="jobTitle" name="jobTitle" placeholder="e.g., HR Manager" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Contact Email <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="contact@organisation.org" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span class="required">*</span></label>
+                        <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="website">Website (Optional)</label>
+                    <input type="url" id="website" name="website" placeholder="https://yourwebsite.com">
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">📍 Location Details</h3>
+                <div class="form-group">
+                    <label for="address">Complete Address <span class="required">*</span></label>
+                    <textarea id="address" name="address" placeholder="Enter street address, building name, area..." rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City <span class="required">*</span></label>
+                        <input type="text" id="city" name="city" placeholder="Enter city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State <span class="required">*</span></label>
+                        <input type="text" id="state" name="state" placeholder="Enter state" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="pincode">Pincode <span class="required">*</span></label>
+                        <input type="text" id="pincode" name="pincode" placeholder="Enter pincode" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country <span class="required">*</span></label>
+                        <input type="text" id="country" name="country" value="India" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3 class="section-title">📄 Verification Documents</h3>
+                <div class="form-group">
+                    <label for="documents">Upload Documents (for verification) <span class="required">*</span></label>
+                    <div class="file-input-wrapper">
+                        <input type="file" id="documents" name="documents" class="file-input" required multiple>
+                    </div>
+                    <p class="help-text">Upload registration certificate, tax exemption certificate, or other relevant documents.</p>
+                </div>
+                <div class="verification-note">
+                    <strong>Note:</strong> All partners must be verified to ensure credibility. Document review typically takes 3-5 business days.
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Register Organisation</button>
+        </form>
+
+        <p class="signin-link">
+            Already a verified partner? <a href="login.html">Sign in here</a>
+        </p>
+    </div>
+
+</body>
+</html>

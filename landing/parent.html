@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGO/Employer Registration - Job4Hope</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f0f0f0 0%, #e8f3f8 100%);
+            min-height: 100vh;
+            padding: 2rem 5%;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* Form Container */
+        .form-wrapper {
+            max-width: 800px;
+            margin: 100px auto 2rem;
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: #666;
+            font-size: 0.95rem;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            color: #000;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #000;
+        }
+
+        .form-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .form-section {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .form-section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #fafafa;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #999;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-input {
+            padding: 0.9rem !important;
+            cursor: pointer;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .verification-note {
+            background: #e8f3f8;
+            border-left: 4px solid #667eea;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .verification-note strong {
+            color: #667eea;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .signin-link {
+            text-align: center;
+            color: #666;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .signin-link a {
+            color: #667eea;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .signin-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .form-wrapper {
+                padding: 2rem 1.5rem;
+                margin-top: 80px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <div class="logo-icon">♥</div>
+            <div class="logo-text">
+                <h1>Job4Hope</h1>
+                <p>Where jobs meets dream</p>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#employers">Employers</a></li>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Form Container -->
+    <div class="form-wrapper">
+        <a href="index.html" class="back-btn">← Back to home</a>
+        
+        <div class="form-header">
+            <h2>🏢 Register Your Organisation</h2>
+            <p>Join our network to post job opportunities and make a real impact</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            ✓ Registration submitted successfully! We'll review and contact you soon.
+        </div>
+
+        <form id="hiringForm">
+            <!-- Organisation Details Section -->
+            <div class="form-section">
+                <h3 class="section-title">🏛️ Organisation Details</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Organisation Name <span class="required">*</span></label>
+                        <input type="text" name="orgName" placeholder="Enter organisation name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Organisation Type <span class="required">*</span></label>
+                        <select name="orgType" required>
+                            <option value="">Select type</option>
+                            <option value="ngo">NGO</option>
+                            <option value="charity">Charity</option>
+                            <option value="social">Social Enterprise</option>
+                            <option value="government">Government Agency</option>
+                            <option value="private">Private Company</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Organisation Description <span class="required">*</span></label>
+                    <textarea name="description" placeholder="Describe your organisation's mission, work, and impact on the community..." rows="4" required></textarea>
+                </div>
+            </div>
+
+            <!-- Contact Information Section -->
+            <div class="form-section">
+                <h3 class="section-title">📞 Contact Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contact Person Name <span class="required">*</span></label>
+                        <input type="text" name="contactName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Job Title/Position <span class="required">*</span></label>
+                        <input type="text" name="jobTitle" placeholder="e.g., HR Manager" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Contact Email <span class="required">*</span></label>
+                        <input type="email" name="email" placeholder="contact@organisation.org" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number <span class="required">*</span></label>
+                        <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Website (Optional)</label>
+                    <input type="url" name="website" placeholder="https://yourwebsite.com">
+                </div>
+            </div>
+
+            <!-- Location Section -->
+            <div class="form-section">
+                <h3 class="section-title">📍 Location Details</h3>
+                
+                <div class="form-group">
+                    <label>Complete Address <span class="required">*</span></label>
+                    <textarea name="address" placeholder="Enter street address, building name, area..." rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>City <span class="required">*</span></label>
+                        <input type="text" name="city" placeholder="Enter city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>State <span class="required">*</span></label>
+                        <input type="text" name="state" placeholder="Enter state" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>PIN Code <span class="required">*</span></label>
+                        <input type="text" name="pincode" placeholder="Enter PIN code" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Country <span class="required">*</span></label>
+                        <input type="text" name="country" value="India" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification Documents Section -->
+            <div class="form-section">
+                <h3 class="section-title">📄 Verification Documents</h3>
+                
+                <div class="form-group">
+                    <label>Upload Documents <span class="required">*</span></label>
+                    <input type="file" name="documents" class="file-input" accept=".pdf,.jpg,.jpeg,.png" multiple required>
+                    <p class="help-text">Upload registration certificate, tax exemption certificate, or other relevant documents (PDF, JPG, PNG)</p>
+                </div>
+
+                <div class="verification-note">
+                    <strong>📋 Verification Process:</strong> All registrations are reviewed by our team within 2-3 business days. You'll receive an email confirmation once your account is verified and activated.
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Registration for Review</button>
+
+            <div class="signin-link">
+                Already registered? <a href="#login">Sign in here</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('hiringForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            
+            // Validation for file upload
+            const fileInput = document.querySelector('input[type="file"]');
+            if (fileInput.files.length === 0) {
+                alert('⚠️ Please upload at least one verification document');
+                return;
+            }
+            
+            // Show success message
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            
+            // Collect data (in a real app, this would be sent to a server)
+            const registrationData = {
+                organisation: {
+                    name: formData.get('orgName'),
+                    type: formData.get('orgType'),
+                    description: formData.get('description'),
+                    website: formData.get('website')
+                },
+                contact: {
+                    name: formData.get('contactName'),
+                    title: formData.get('jobTitle'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone')
+                },
+                location: {
+                    address: formData.get('address'),
+                    city: formData.get('city'),
+                    state: formData.get('state'),
+                    pincode: formData.get('pincode'),
+                    country: formData.get('country')
+                },
+                documents: fileInput.files.length + ' file(s) uploaded'
+            };
+            
+            console.log('NGO/Employer Registration Data:', registrationData);
+            
+            // Scroll to success message
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Redirect after 3 seconds
+            setTimeout(() => {
+                window.location.href = 'index.html#partners';
+            }, 3000);
+        });
+
+        // File input feedback
+        document.querySelector('input[type="file"]').addEventListener('change', function() {
+            const fileCount = this.files.length;
+            if (fileCount > 0) {
+                const helpText = this.nextElementSibling;
+                helpText.textContent = `✓ ${fileCount} file(s) selected`;
+                helpText.style.color = '#28a745';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Registration - Job4Hope</title>
+    <link rel="stylesheet" href="../styles/form.css"/>
+    <link rel="icon" href="../assets/logo.png" />
+</head>
+<body>
+    <nav>
+        <a href="../index.html" class="logo">
+            <div class="logo-icon"><img src="../assets/logo.png" alt="logo"/></div>
+            <div class="logo-text"><h1>Job4Hope</h1><p>Where jobs meets dream</p></div>
+        </a>
+        <ul class="nav-links"></ul> <div class="nav-actions"></div>
+    </nav>
+
+    <section>
+        <div class="form-wrapper">
+            <a href="../index.html#register" class="back-btn">← Back to role selection</a>
+            <div class="form-header">
+                <h2>Parent Profile Creation</h2>
+                <p>Tell us about your skills and family to connect with opportunities.</p>
+            </div>
+            
+            <form id="parentProfileForm">
+                <div class="form-section">
+                    <h3 class="section-title">Personal Details</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label>Full Name</label><input type="text" required></div>
+                        <div class="form-group"><label>Phone</label><input type="tel" required></div>
+                    </div>
+                </div>
+                
+                <div class="form-section" id="children-info-container">
+                    <h3 class="section-title">Children Information</h3>
+                    <div class="child-info-block">
+                        <h4>Child 1</h4>
+                        <div class="form-row">
+                            <div class="form-group"><label>Name</label><input type="text"></div>
+                            <div class="form-group"><label>Age</label><input type="number"></div>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" id="addChildBtn" class="btn-create" style="background:#eee; color:#333; margin-bottom: 1rem;">+ Add Child</button>
+                
+                <div class="form-section">
+                    <h3 class="section-title">Skills</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label"><input type="checkbox"> Cooking</label>
+                        <label class="checkbox-label"><input type="checkbox"> Tailoring</label>
+                        <label class="checkbox-label"><input type="checkbox"> Construction</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" style="background: #000; color: white;">Create Profile</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>Job4Hope</h3>
+                <p>Empowering Parents, Protecting Children. Together we can end child labour.</p>
+            </div>
+            <div class="footer-links">
+    <h4>Quick Links</h4>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        
+        <li><a href="./reports.html">Report Incident</a></li>
+        
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</div>
+            <div class="footer-links">
+                <h4>Emergency</h4>
+                <p>Child Helpline: <strong>2006</strong></p>
+                <p>Email: <strong>contact@job4hope.org</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 Job4Hope. All rights reserved.</p></div>
+    </footer>
+    <script src="../scripts.js"></script>
+</body>
+</html>

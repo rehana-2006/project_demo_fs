@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChildProtect - Post a Job</title>
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9fc;
+      color: #333;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: #fff;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      padding: 1rem 0;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: #1a1a1a;
+    }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: #1a1a1a;
+      border-radius: 8px;
+      margin-right: 10px;
+      position: relative;
+    }
+    .logo-icon::after {
+      content: "♥";
+      color: white;
+      font-size: 20px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    nav a {
+      font-weight: 500;
+      color: #444;
+    }
+    nav a:hover {
+      color: #1a1a1a;
+    }
+    .auth-buttons button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .login-btn {
+      background: transparent;
+      color: #1a1a1a;
+    }
+    .register-btn {
+      background: #1a1a1a;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 0;
+      background: linear-gradient(135deg, #e6f0fa 0%, #f5e6fa 100%);
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .hero p {
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      color: #555;
+    }
+    .cta-btn {
+      background: #1a1a1a;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 2rem 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .tab {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .tab.active {
+      background: #f0f0f0;
+      color: #1a1a1a;
+    }
+    .tab:hover:not(.active) {
+      background: #f8f8f8;
+    }
+
+    /* Job Form */
+    .form-section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      margin-bottom: 2rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      color: #444;
+    }
+    input, textarea, select {
+      padding: 0.75rem;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .checkbox-item input {
+      width: auto;
+    }
+    .publish-btn {
+      background: #1a1a1a;
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+
+    /* Job Listings */
+    .listings-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+    .new-listing-btn {
+      background: #1a1a1a;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    .job-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: relative;
+    }
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+    .job-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+    .status {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .status.active {
+      background: #e6f7f0;
+      color: #006644;
+    }
+    .status.closed {
+      background: #f0f0f0;
+      color: #666;
+    }
+    .job-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    .meta-item strong {
+      display: block;
+      color: #1a1a1a;
+    }
+    .skills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .skill-tag {
+      background: #e6f0fa;
+      color: #0066cc;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .job-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .action-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .action-btn.view {
+      background: #fff;
+      color: #1a1a1a;
+    }
+    .action-btn.edit {
+      background: #fff;
+      color: #0066cc;
+    }
+    .action-btn.close {
+      background: #fff;
+      color: #ff6600;
+    }
+    .action-btn.delete {
+      background: #fff;
+      color: #d63333;
+    }
+
+    /* Footer */
+    footer {
+      background: #fff;
+      padding: 3rem 0 1.5rem;
+      margin-top: 4rem;
+      border-top: 1px solid #eee;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .footer-desc {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 1rem;
+    }
+    .footer-col h4 {
+      margin-bottom: 1rem;
+      color: #1a1a1a;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col a {
+      display: block;
+      color: #666;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+    .footer-col a:hover {
+      color: #1a1a1a;
+    }
+    .emergency {
+      background: #fff3cd;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-top: 1rem;
+    }
+    .emergency strong {
+      color: #856404;
+    }
+    .copyright {
+      text-align: center;
+      color: #888;
+      font-size: 0.9rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <div>
+          <div>ChildProtect</div>
+          <div style="font-size:0.75rem; color:#666;">Empowering Parents, Protecting Children</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">For Parents</a></li>
+          <li><a href="#">For NGOs/Employers</a></li>
+          <li><a href="#">Child Protection</a></li>
+          <li><a href="#">Report Incident</a></li>
+          <li><a href="#">Our Partners</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="auth-buttons">
+        <button class="login-btn">Login</button>
+        <button class="register-btn">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Connect with Skilled Parents, Empower Communities</h1>
+      <p>Post your job opportunities and projects to reach parents eager for work, contributing to the fight against child labour.</p>
+      <button class="cta-btn">Register Your Organisation</button>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <div class="container">
+    <div class="tabs">
+      <div class="tab">+ Post a Job</div>
+      <div class="tab active">My Listings</div>
+      <div class="tab">Organization Profile</div>
+    </div>
+  </div>
+
+  <!-- My Job Listings -->
+  <section class="container">
+    <div class="listings-header">
+      <h2>My Job Listings</h2>
+      <button class="new-listing-btn">+ New Listing</button>
+    </div>
+
+    <!-- Job Card 1 -->
+    <div class="job-card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">Community Kitchen Cook</div>
+          <div style="color:#666; font-size:0.9rem;">Mumbai, Maharashtra | Posted 2024-01-10</div>
+        </div>
+        <span class="status active">Active</span>
+      </div>
+      <div class="job-meta">
+        <div class="meta-item">
+          <strong>Work Type</strong>
+          Monthly
+        </div>
+        <div class="meta-item">
+          <strong>Wage</strong>
+          ₹15,000/month
+        </div>
+        <div class="meta-item">
+          <strong>Applicants</strong>
+          12
+        </div>
+        <div class="meta-item">
+          <strong>Skills Required</strong>
+          <div class="skills">
+            <span class="skill-tag">Cooking</span>
+            <span class="skill-tag">Food Safety</span>
+          </div>
+        </div>
+      </div>
+      <div class="job-actions">
+        <button class="action-btn view">View Applicants</button>
+        <button class="action-btn edit">Edit</button>
+        <button class="action-btn close">Close Listing</button>
+        <button class="action-btn delete">Delete</button>
+      </div>
+    </div>
+
+    <!-- Job Card 2 -->
+    <div class="job-card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">Tailoring Trainer</div>
+          <div style="color:#666; font-size:0.9rem;">Delhi, India | Posted 2024-01-08</div>
+        </div>
+        <span class="status active">Active</span>
+      </div>
+      <div class="job-meta">
+        <div class="meta-item">
+          <strong>Work Type</strong>
+          Weekly
+        </div>
+        <div class="meta-item">
+          <strong>Wage</strong>
+          ₹8,000/month
+        </div>
+        <div class="meta-item">
+          <strong>Applicants</strong>
+          7
+        </div>
+        <div class="meta-item">
+          <strong>Skills Required</strong>
+          <div class="skills">
+            <span class="skill-tag">Tailoring</span>
+            <span class="skill-tag">Teaching</span>
+          </div>
+        </div>
+      </div>
+      <div class="job-actions">
+        <button class="action-btn view">View Applicants</button>
+        <button class="action-btn edit">Edit</button>
+        <button class="action-btn close">Close Listing</button>
+        <button class="action-btn delete">Delete</button>
+      </div>
+    </div>
+
+    <!-- Job Card 3 (Closed) -->
+    <div class="job-card">
+      <div class="job-header">
+        <div>
+          <div class="job-title">Cleaning Services</div>
+          <div style="color:#666; font-size:0.9rem;">Pune, Maharashtra | Posted 2024-01-05</div>
+        </div>
+        <span class="status closed">Closed</span>
+      </div>
+      <div class="job-meta">
+        <div class="meta-item">
+          <strong>Work Type</strong>
+          Daily
+        </div>
+        <div class="meta-item">
+          <strong>Wage</strong>
+          ₹500/day
+        </div>
+        <div class="meta-item">
+          <strong>Applicants</strong>
+          15
+        </div>
+        <div class="meta-item">
+          <strong>Skills Required</strong>
+          <div class="skills">
+            <span class="skill-tag">Cleaning</span>
+            <span class="skill-tag">Organization</span>
+          </div>
+        </div>
+      </div>
+      <div class="job-actions">
+        <button class="action-btn view">View Applicants</button>
+        <button class="action-btn edit">Edit</button>
+        <button class="action-btn delete">Delete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon"></div>
+          <div>
+            <div style="font-weight:700;">ChildProtect</div>
+            <div style="font-size:0.8rem; color:#666;">Empowering Parents, Protecting Children</div>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Together, we can create a future where every child has the right to education and a safe childhood. Join our mission to end child labour through skill-based employment opportunities for parents.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">For Parents</a></li>
+          <li><a href="#">For NGOs/Employers</a></li>
+          <li><a href="#">Child Protection</a></li>
+          <li><a href="#">Report Incident</a></li>
+          <li><a href="#">Our Partners</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Data Security & Privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Emergency</h4>
+        <div class="emergency">
+          <p><strong>Child Helpline: 1098</strong></p>
+          <p>Email: <a href="mailto:contact@childprotect.org">contact@childprotect.org</a></p>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">
+      © 2024 ChildProtect. All rights reserved. Building a world free from child labour.
+    </div>
+  </footer>
+
+</body>
+</html>

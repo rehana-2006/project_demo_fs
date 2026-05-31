@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildProtect - Empowering Parents, Protecting Children</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #666;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-login {
+            padding: 0.5rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-register {
+            padding: 0.5rem 1.5rem;
+            background: #000;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-register:hover {
+            background: #333;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to bottom, #e8f4f8, #f0f8ff);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+        }
+
+        /* Mission Cards */
+        .mission-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            background: #000;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Problem Section */
+        .problem-section {
+            padding: 5rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .problem-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-section > p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+        }
+
+        .challenges-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            text-align: left;
+        }
+
+        .challenges-list h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .challenge-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .challenge-dot {
+            width: 10px;
+            height: 10px;
+            background: #ff4444;
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .vicious-cycle {
+            background: #fff5f5;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .vicious-cycle h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ff4444;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .cycle-icon {
+            font-size: 1.5rem;
+        }
+
+        .cycle-flow {
+            color: #666;
+            line-height: 2;
+        }
+
+        .challenge-image {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+        }
+
+        /* How We Create Change */
+        .change-section {
+            padding: 5rem 2rem;
+            background: #f9fafb;
+            text-align: center;
+        }
+
+        .change-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .change-section > p {
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .steps-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .step {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .step p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Core Values */
+        .values-section {
+            padding: 5rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .values-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .values-section > p {
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .values-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: left;
+        }
+
+        .value-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 24px;
+        }
+
+        .value-icon.shield {
+            background: #dbeafe;
+        }
+
+        .value-icon.people {
+            background: #dcfce7;
+        }
+
+        .value-icon.book {
+            background: #fef3c7;
+        }
+
+        .value-icon.globe {
+            background: #e0e7ff;
+        }
+
+        .value-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            padding: 5rem 2rem;
+            background: #f9fafb;
+            text-align: center;
+        }
+
+        .impact-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .impact-section > p {
+            color: #666;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+        }
+
+        .impact-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .impact-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .impact-number {
+            background: #000;
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .impact-card p {
+            color: #666;
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Approach Section */
+        .approach-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(to bottom, #f0fdf4, #e0e7ff);
+            text-align: center;
+        }
+
+        .approach-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .approach-box {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .approach-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .approach-title h3 {
+            font-size: 1.5rem;
+        }
+
+        .approach-quote {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cycle-box {
+            background: #f3f4f6;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .cycle-box h4 {
+            margin-bottom: 1rem;
+        }
+
+        .cycle-box p {
+            color: #666;
+        }
+
+        /* Commitment Section */
+        .commitment-section {
+            padding: 5rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .commitment-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .commitment-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .commitment-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            padding: 2.5rem;
+            border-radius: 15px;
+        }
+
+        .commitment-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 28px;
+        }
+
+        .commitment-icon.blue {
+            background: #dbeafe;
+        }
+
+        .commitment-icon.green {
+            background: #dcfce7;
+        }
+
+        .commitment-icon.purple {
+            background: #e9d5ff;
+        }
+
+        .commitment-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .commitment-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #f9fafb;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-about p {
+            color: #666;
+            line-height: 1.8;
+            margin-top: 1rem;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #000;
+        }
+
+        .footer-emergency {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .footer-emergency h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-emergency p {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+            color: #666;
+        }
+
+        @media (max-width: 1024px) {
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .challenges-container {
+                grid-template-columns: 1fr;
+            }
+
+            .challenge-image {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .mission-cards,
+            .steps-container,
+            .values-grid,
+            .impact-grid,
+            .commitment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">♥</div>
+                <div class="logo-text">
+                    <h1>ChildProtect</h1>
+                    <p>Empowering Parents, Protecting Children</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#parents">For Parents</a></li>
+                <li><a href="#ngos">For NGOs/Employers</a></li>
+                <li><a href="#protection">Child Protection</a></li>
+                <li><a href="#report">Report Incident</a></li>
+                <li><a href="#partners">Our Partners</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-login">Login</button>
+                <button class="btn-register">Register</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Our Mission to End Child Labour</h1>
+        <p class="hero-subtitle">We believe that empowering parents with skill-based job opportunities directly addresses the financial pressures that often drive families to send children to work.</p>
+        
+        <div class="mission-cards">
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To reduce child labour by empowering parents with skill-based job opportunities that provide financial stability and enable children to stay in school.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">♥</div>
+                <h3>Our Vision</h3>
+                <p>A world where every child enjoys their right to education, play, and a safe childhood, free from exploitation and harmful labour.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Our Approach</h3>
+                <p>Connecting skilled parents with verified employers and NGOs to create sustainable income sources that break the cycle of poverty.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem-section">
+        <h2>The Problem We Solve</h2>
+        <p>Child labour often stems from economic necessity. When families struggle financially, children are forced to work instead of attending school.</p>
+        
+        <div class="challenges-container">
+            <div class="challenges-list">
+                <h3>Key Challenges We Address:</h3>
+                
+                <div class="challenge-item">
+                    <div class="challenge-dot"></div>
+                    <p>Financial pressure forcing families to send children to work</p>
+                </div>
+                
+                <div class="challenge-item">
+                    <div class="challenge-dot"></div>
+                    <p>Lack of access to dignified employment opportunities for parents</p>
+                </div>
+                
+                <div class="challenge-item">
+                    <div class="challenge-dot"></div>
+                    <p>Limited awareness about the long-term benefits of education</p>
+                </div>
+                
+                <div class="challenge-item">
+                    <div class="challenge-dot"></div>
+                    <p>Absence of support systems for vulnerable families</p>
+                </div>
+                
+                <div class="challenge-item">
+                    <div class="challenge-dot"></div>
+                    <p>Cycle of poverty perpetuated by child labour</p>
+                </div>
+                
+                <div class="vicious-cycle">
+                    <h4><span class="cycle-icon">🔄</span> The Vicious Cycle</h4>
+                    <p class="cycle-flow">Poverty → Child Labour → No Education → Limited Skills → Low Income → Continued Poverty</p>
+                </div>
+            </div>
+            <div class="challenge-image"></div>
+        </div>
+    </section>
+
+    <!-- How We Create Change -->
+    <section class="change-section">
+        <h2>How We Create Change</h2>
+        <p>Our four-step approach to breaking the cycle of child labour and poverty</p>
+        
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">01</div>
+                <h4>Skill Registration</h4>
+                <p>Parents register their skills and experience through our easy-to-use platform, creating comprehensive profiles that showcase their abilities.</p>
+            </div>
+            
+            <!-- <div class="step">
+                <div class="step-number">02</div>
+                <h4>Opportunity Matching</h4>
+                <p>Our system matches parent skills with verified job opportunities from NGOs, businesses, and community organizations.</p>
+            </div> -->
+            
+            <div class="step">
+                <div class="step-number">02</div>
+                <h4>Safe Employment</h4>
+                <p>Parents find dignified work with fair wages, flexible schedules, and safe working conditions that respect their family commitments.</p>
+            </div>
+            
+            <div class="step">
+                <div class="step-number">03</div>
+                <h4>Child Education</h4>
+                <p>With stable family income, children can attend school regularly, access educational resources, and focus on their studies and development.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="values-section">
+        <h2>Our Core Values</h2>
+        <p>The principles that guide everything we do</p>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon shield">🛡</div>
+                <h4>Child Protection First</h4>
+                <p>Every decision we make prioritizes the safety, welfare, and rights of children.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon people">👥</div>
+                <h4>Family Empowerment</h4>
+                <p>We believe in strengthening families by providing parents with dignified work opportunities.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon book">📚</div>
+                <h4>Education Access</h4>
+                <p>Education is a fundamental right that opens doors to a better future for every child.</p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon globe">🌐</div>
+                <h4>Community Partnership</h4>
+                <p>Sustainable change happens through collaborative efforts with local communities and organizations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <h2>Our Impact</h2>
+        <p>How the website contributes to reducing child labour by improving family income and ensuring children can attend school</p>
+        
+        <div class="impact-grid">
+            <div class="impact-card">
+                <h4>Economic Empowerment</h4>
+                <div class="impact-number">₹15,000</div>
+                <p>Average monthly income increase</p>
+                <p>Providing sustainable income sources for families in need</p>
+            </div>
+            
+            <div class="impact-card">
+                <h4>Education Access</h4>
+                <div class="impact-number">95%</div>
+                <p>Of children return to school</p>
+                <p>Ensuring children can attend school instead of working</p>
+            </div>
+            
+            <div class="impact-card">
+                <h4>Skill Development</h4>
+                <div class="impact-number">12+</div>
+                <p>Skill categories available</p>
+                <p>Enhancing parent capabilities through training and certification</p>
+            </div>
+            
+            <div class="impact-card">
+                <h4>Community Support</h4>
+                <div class="impact-number">500+</div>
+                <p>Partner organizations</p>
+                <p>Building networks of support for vulnerable families</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Key Approach -->
+    <section class="approach-section">
+        <h2>Our Key Approach</h2>
+        
+        <div class="approach-box">
+            <div class="approach-title">
+                <span>💡</span>
+                <h3>Sustainable Solutions</h3>
+            </div>
+            
+            <p class="approach-quote">"Empowering parents with skill-based job opportunities directly addresses the financial pressures that often drive families to send children to work."</p>
+            
+            <div class="cycle-box">
+                <h4>Breaking the Cycle:</h4>
+                <p>Skilled Employment → Stable Income → Financial Security → Children in School → Better Future → Improved Community</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Commitment -->
+    <section class="commitment-section">
+        <h2>Our Commitment</h2>
+        
+        <div class="commitment-grid">
+            <div class="commitment-card">
+                <div class="commitment-icon blue">🛡</div>
+                <h4>Transparency</h4>
+                <p>We maintain complete transparency in our operations, impact measurement, and use of resources.</p>
+            </div>
+            
+            <div class="commitment-card">
+                <div class="commitment-icon green">📈</div>
+                <h4>Continuous Improvement</h4>
+                <p>We constantly evaluate and improve our methods to maximize positive impact for families and children.</p>
+            </div>
+            
+            <div class="commitment-card">
+                <div class="commitment-icon purple">💜</div>
+                <h4>Compassionate Action</h4>
+                <p>Every action we take is guided by empathy and a deep commitment to human dignity and rights.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>ChildProtect</h3>
+                <p style="color: #666;">Empowering Parents, Protecting Children</p>
+                <p>Together, we can create a future where every child has the right to education and a safe childhood. Join our mission to end child labour through skill-based employment opportunities for parents.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#parents">For Parents</a></li>
+                    <li><a href="#ngos">For NGOs/Employers</a></li>
+                    <li><a href="#protection">Child Protection</a></li>
+                    <li><a href="#report">Report Incident</a></li>
+                    <li><a href="#partners">Our Partners</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Data Security & Privacy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-emergency">
+                <h4>Emergency</h4>
+                <p><strong>Child Helpline: 1098</strong></p>
+                <p>Email: contact@childprotect.org</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 ChildProtect. All rights reserved. Building a world free from child labour.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job4Hope - Educational Organisation Registration</title>
+    <link rel="stylesheet" href="../styles/form.css"/>
+    <link rel="icon" href="/assets/logo.png" />
+</head>
+<body>
+    <nav>
+        <a href="../index.html" class="logo">
+            <div class="logo-icon"><img src="../assets/logo.png" alt="logo"/></div>
+            <div class="logo-text"><h1>Job4Hope</h1><p>Where jobs meets dream</p></div>
+        </a>
+        <ul class="nav-links"></ul> <div class="nav-actions"></div>
+    </nav>
+    <section>
+        <div class="form-wrapper">
+            <a href="../index.html#register" class="back-btn">← Back to registration options</a>
+            
+            <div id="successMessage" class="success-message" style="display: none;">
+                ✓ **Success!** Your registration has been submitted and is under review.
+            </div>
+
+            <div class="form-header">
+                <h2>Educational Organisation Registration</h2>
+                <p>Partner with us to offer educational programs and support the mission to end child labour.</p>
+            </div>
+
+            <form id="eduOrgRegistrationForm">
+                <div class="form-section">
+                    <h3 class="section-title">🏢 Organisation Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orgName">Organisation Name <span class="required">*</span></label>
+                            <input type="text" id="orgName" name="orgName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="orgType">Organisation Type <span class="required">*</span></label>
+                            <select id="orgType" name="orgType" required>
+                                <option value="">Select type</option>
+                                <option value="ngo">NGO</option>
+                                <option value="school">School/Institution</option>
+                                <option value="vocational">Vocational Training Center</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Organisation Mission/Description <span class="required">*</span></label>
+                        <textarea id="description" name="description" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="capacity">Children Capacity <span class="required">*</span></label>
+                        <input type="number" id="capacity" name="capacity" placeholder="How many children can you accept/teach?" required>
+                        <p class="help-text">This helps parents find enrollments with availability.</p>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3 class="section-title">📚 Specialisation (Requirement 4)</h3>
+                    <div class="form-group">
+                        <label>Subjects/Skills you specialize in <span class="required">*</span></label>
+                        <p class="help-text">Select all areas of educational focus.</p>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label"><input type="checkbox" name="specialization" value="literacy"> <span>Literacy & Math</span></label>
+                            <label class="checkbox-label"><input type="checkbox" name="specialization" value="digital"> <span>💻 Digital Skills</span></label>
+                            <label class="checkbox-label"><input type="checkbox" name="specialization" value="tailoring"> <span>✂️ Tailoring</span></label>
+                            <label class="checkbox-label"><input type="checkbox" name="specialization" value="handicrafts"> <span>🎨 Handicrafts</span></label>
+                            <label class="checkbox-label"><input type="checkbox" name="specialization" value="childcare"> <span>👶 Childcare Training</span></label>
+                            <label class="checkbox-label"><input type="checkbox" name="specialization" value="construction"> <span>🔨 Vocational/Construction</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">📞 Primary Contact Details</h3>
+                    <div class="form-row">
+                        <div class="form-group"><label for="contactName">Contact Person Name <span class="required">*</span></label><input type="text" id="contactName" name="contactName" required></div>
+                        <div class="form-group"><label for="email">Contact Email <span class="required">*</span></label><input type="email" id="email" name="email" required></div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">📄 Verification Documents</h3>
+                    <div class="form-group">
+                        <label for="documents">Upload Documents (Optional)</label>
+                        <input type="file" id="documents" name="documents" multiple>
+                        <p class="help-text">Upload registration certificate or other relevant documents.</p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit" style="background: #000; color: white;">Register Organisation</button>
+            </form>
+
+            <p class="signin-link">
+                Already a verified partner? <a href="./sign_in.html">Sign in here</a>
+            </p>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>Job4Hope</h3>
+                <p>Empowering Parents, Protecting Children. Together we can end child labour.</p>
+            </div>
+            <div class="footer-links">
+    <h4>Quick Links</h4>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        
+        <li><a href="./reports.html">Report Incident</a></li>
+        
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</div>
+        </div>
+        <div class="footer-bottom"><p>© 2024 Job4Hope. All rights reserved.</p></div>
+    </footer>
+    <script src="../scripts.js"></script>
+</body>
+</html>

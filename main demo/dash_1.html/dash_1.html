@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Education Dashboard - Fresh</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">FRESH.</a>
+            <button class="mobile-menu-btn">☰</button>
+            <ul class="nav-links"> <!-- Injected by JS --> </ul>
+        </div>
+    </nav>
+
+    <div class="container dashboard-layout" style="margin-top: 2rem;">
+        <aside class="sidebar">
+            <h3>Education Menu</h3>
+            <a href="#" class="sidebar-link active" onclick="showSection('post')">Post Enrollment</a>
+            <a href="#" class="sidebar-link" onclick="showSection('listings')">My Enrollments</a>
+            <a href="#" class="sidebar-link" onclick="showSection('profile')">My Profile</a>
+        </aside>
+
+        <main>
+            <!-- SECTION: POST ENROLLMENT -->
+            <div id="post-section">
+                <div class="card">
+                    <h2>Post New Enrollment Opportunity</h2>
+                    <form onsubmit="handlePostEnrollment(event)">
+                        <div class="form-group">
+                            <label>Course / Program Name</label>
+                            <input type="text" id="courseName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description (Curriculum etc.)</label>
+                            <textarea id="courseDesc" rows="4" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Target Age Group / Grade</label>
+                            <input type="text" id="courseTarget" placeholder="e.g. 5-7 years, Grade 1">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Post Enrollment</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- SECTION: MY LISTINGS -->
+            <div id="listings-section" style="display: none;">
+                <div class="card">
+                    <h2>My Active Enrollments</h2>
+                    <div id="my-enrollments-list">
+                        <!-- Injected -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION: PROFILE -->
+            <div id="profile-section" style="display: none;">
+                <div class="card">
+                    <h2>Organisation Profile</h2>
+                    <form onsubmit="updateProfile(event, 'edu_org')">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="p_name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Capacity</label>
+                            <input type="number" id="p_cap" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Specialties</label>
+                            <input type="text" id="p_spec" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+
+        function showSection(sectionId) {
+            document.getElementById('post-section').style.display = 'none';
+            document.getElementById('listings-section').style.display = 'none';
+            document.getElementById('profile-section').style.display = 'none';
+
+            document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (sectionId === 'post') document.getElementById('post-section').style.display = 'block';
+            if (sectionId === 'listings') {
+                loadMyListings();
+                document.getElementById('listings-section').style.display = 'block';
+            }
+            if (sectionId === 'profile') {
+                loadProfile();
+                document.getElementById('profile-section').style.display = 'block';
+            }
+        }
+
+        function handlePostEnrollment(e) {
+            e.preventDefault();
+            const enrollment = {
+                id: Date.now(),
+                orgId: user.id,
+                orgName: user.name,
+                title: document.getElementById('courseName').value,
+                description: document.getElementById('courseDesc').value,
+                target: document.getElementById('courseTarget').value,
+                date: new Date().toLocaleDateString()
+            };
+
+            let enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+            enrollments.push(enrollment);
+            localStorage.setItem('enrollments', JSON.stringify(enrollments));
+
+            alert('Enrollment Posted Successfully!');
+            e.target.reset(); // Reset form
+            showSection('listings');
+        }
+
+        function loadMyListings() {
+            const enrollments = JSON.parse(localStorage.getItem('enrollments') || '[]');
+            const myEnrollments = enrollments.filter(e => e.orgId === user.id);
+            const container = document.getElementById('my-enrollments-list');
+
+            if (myEnrollments.length === 0) {
+                container.innerHTML = '<p>No enrollments posted yet.</p>';
+            } else {
+                container.innerHTML = myEnrollments.map(e => `
+                    <div style="border-bottom: 1px solid var(--border); padding: 1rem 0;">
+                        <h4>${e.title}</h4>
+                        <p>${e.description}</p>
+                        <small>Target: ${e.target} | Posted: ${e.date}</small>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function loadProfile() {
+            document.getElementById('p_name').value = user.name;
+            document.getElementById('p_cap').value = user.capacity;
+            document.getElementById('p_spec').value = user.specialties;
+        }
+    </script>
+</body>
+
+</html>

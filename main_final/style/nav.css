@@ -1,0 +1,145 @@
+/* Navigation Styles */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-icon img {
+    width: 50px;
+    height: 50px;
+    background: #000;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24px;
+}
+
+.logo-text h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #000;
+}
+
+.logo-text p {
+    font-size: 12px;
+    color: #666;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Nav Buttons */
+.btn {
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-login {
+    color: #333;
+}
+
+/* Checkbox Hack Helpers */
+.nav-toggle {
+    display: none;
+}
+
+/* Hamburger Icon */
+.hamburger {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 101;
+    user-select: none;
+    order: 3;
+}
+
+.hamburger::after {
+    content: '\2630';
+    /* Hamburger Icon */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    nav {
+        padding: 1rem 5%;
+        position: relative;
+        flex-wrap: wrap;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .logo {
+        flex-grow: 1;
+    }
+
+    /* Links and Actions are hidden by default on mobile */
+    .nav-links,
+    .nav-actions {
+        display: none;
+        width: 100%;
+    }
+
+    /* Logic to show when checked */
+    .nav-toggle:checked~.nav-links {
+        display: flex;
+        flex-direction: column;
+        order: 4;
+        /* Force to wrap after hamburger/logo */
+        text-align: center;
+        gap: 1.5rem;
+        padding: 1rem 0;
+        border-top: 1px solid #eee;
+    }
+
+    .nav-toggle:checked~.nav-actions {
+        display: flex;
+        flex-direction: column;
+        order: 5;
+        align-items: center;
+        padding-bottom: 1rem;
+    }
+
+    /* Change Icon to X */
+    .nav-toggle:checked+.hamburger::after {
+        content: '\2715';
+        /* X Icon */
+    }
+}

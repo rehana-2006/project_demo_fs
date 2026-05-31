@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Protection - ChildProtect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: #000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #333;
+        }
+
+        .btn-register {
+            background: #000;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffe8f0 0%, #f5f5f5 100%);
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background: #000;
+            color: white;
+            padding: 0.9rem 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #000;
+            padding: 0.9rem 2rem;
+            border: 1px solid #d0d0d0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Understanding Child Labour Section */
+        .understanding-section {
+            padding: 4rem 5%;
+            background: #fff5f8;
+        }
+
+        .understanding-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .understanding-section > p {
+            text-align: center;
+            color: #666;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .info-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card h3::before {
+            font-size: 1.5rem;
+        }
+
+        .info-card .intro-text {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 0.6rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #333;
+        }
+
+        .info-list li::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #dc3545;
+            font-size: 1.2rem;
+        }
+
+        .info-list.legal li::before {
+            color: #4a90e2;
+        }
+
+        /* Key Facts Section */
+        .key-facts {
+            padding: 3rem 5%;
+            background: #fff5f8;
+        }
+
+        .key-facts h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .fact-card {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 1.8rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .fact-icon {
+            font-size: 1.5rem;
+            margin-top: 0.2rem;
+        }
+
+        .fact-card p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Report Section
+        .report-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .report-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .report-section > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .helpline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .helpline-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-left: 4px solid #dc3545;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .helpline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .helpline-header h3 {
+            font-size: 1.3rem;
+        }
+
+        .helpline-number {
+            background: #dc3545;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .helpline-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .call-button {
+            width: 100%;
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .call-button:hover {
+            background: #f5f5f5;
+        }
+
+        .emergency-alert {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .emergency-alert h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .emergency-alert p {
+            color: #856404;
+            margin-bottom: 0.5rem;
+            line-height: 1.8;
+        }
+
+        .emergency-alert .highlight {
+            color: #dc3545;
+            font-weight: 600;
+        } */
+
+        /* Social Welfare Section */
+        .welfare-section {
+            padding: 4rem 5%;
+            background: #f9f9f9;
+        }
+
+        .welfare-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .welfare-section > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+        }
+
+        .program-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .program-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .program-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .program-details h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            color: #000;
+        }
+
+        .program-details p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .learn-more-btn {
+            width: 100%;
+            background: white;
+            border: 1px solid #d0d0d0;
+            padding: 0.8rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .learn-more-btn:hover {
+            background: #f5f5f5;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 4rem 5%;
+            background: linear-gradient(135deg, #e8f8f5 0%, #f0f0f0 100%);
+        }
+
+        .benefits-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefits-section > p {
+            text-align: center;
+            color: #666;
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .benefit-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: #000;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .impact-section {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .impact-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .impact-section > p {
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item h4 {
+            font-size: 2.5rem;
+            color: #000;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            color: #666;
+        }
+
+        /* Resources Section */
+        .resources-section {
+            padding: 4rem 5%;
+            background: white;
+        }
+
+        .resources-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resources-section > p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        .resource-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .resource-links {
+            list-style: none;
+        }
+
+        .resource-links li {
+            margin-bottom: 1rem;
+        }
+
+        .resource-links a {
+            color: #333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0;
+        }
+
+        .resource-links a:hover {
+            color: #4a90e2;
+        }
+
+        /* Footer */
+        footer {
+            background: #f9f9f9;
+            padding: 3rem 5%;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-about p {
+            color: #666;
+            line-height: 1.8;
+            margin-top: 1rem;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            color: #000;
+        }
+
+        .footer-emergency {
+            margin-top: 2rem;
+        }
+
+        .footer-emergency h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-emergency p {
+            color: #666;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+            }
+
+            .info-cards,
+            .helpline-grid,
+            .program-grid,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">♥</div>
+            <div class="logo-text">
+                <h1>ChildProtect</h1>
+                <p>Empowering Parents, Protecting Children</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#parents">Parents</a></li>
+            <li><a href="#employers">Hiring team</a></li>
+            <li><a href="#protection">Child Protection</a></li>
+            <li><a href="#report">Report Incident</a></li>
+            <li><a href="#partners"> Partners</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#login" class="btn btn-login">Login</a>
+            <a href="#register" class="btn btn-register">Register</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Protecting Every Child's Right</h2>
+            <p>Understanding child labour, knowing your rights, and accessing support services to ensure every child can enjoy their childhood and receive education.</p>
+            <div class="hero-buttons">
+                <a href="#emergency" class="btn btn-primary">
+                    📞 Emergency Helpline: 2006
+                </a>
+                <a href="#know-rights" class="btn btn-secondary">
+                    📋 Know Child Rights
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='500'%3E%3Crect fill='%23ddd' width='600' height='500'/%3E%3Ctext x='50%25' y='50%25' font-size='20' text-anchor='middle' fill='%23666'%3EChild in classroom%3C/text%3E%3C/svg%3E" alt="Child Education">
+        </div>
+    </section>
+
+    <!-- Understanding Child Labour -->
+    <section class="understanding-section">
+        <h2>Understanding Child Labour</h2>
+        <p>Child labour refers to work that deprives children of their childhood, potential, and dignity, and is harmful to their physical and mental development.</p>
+
+        <div class="info-cards">
+            <div class="info-card">
+                <h3>⚠️ What Constitutes Child Labour?</h3>
+                <p class="intro-text">Work that is mentally, physically, socially or morally dangerous and harmful to children:</p>
+                <ul class="info-list">
+                    <li>Work that interferes with their schooling</li>
+                    <li>Work in hazardous conditions or with dangerous tools</li>
+                    <li>Long hours that affect their physical and mental development</li>
+                    <li>Work that exploits children economically</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>⚖️ Legal Framework</h3>
+                <p class="intro-text">Indian laws protecting children from labour:</p>
+                <ul class="info-list legal">
+                    <li>Child Labour (Prohibition and Regulation) Amendment Act, 2016</li>
+                    <li>Right to Education Act, 2009</li>
+                    <li>Juvenile Justice Act, 2015</li>
+                    <li>Constitutional Article 24 (prohibition of child labour)</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Facts -->
+    <section class="key-facts">
+        <h2>Key Facts About Child Labour</h2>
+        <div class="facts-grid">
+            <div class="fact-card">
+                <span class="fact-icon">🛡️</span>
+                <p>Child labour affects 152 million children worldwide</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-icon">🛡️</span>
+                <p>In India, approximately 10.1 million children are engaged in child labour</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-icon">🛡️</span>
+                <p>Child labour perpetuates poverty and denies children their right to education</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-icon">🛡️</span>
+                <p>Economic necessity is the primary driver forcing families into child labour</p>
+            </div>
+            <div class="fact-card">
+                <span class="fact-icon">🛡️</span>
+                <p>Education is the most effective way to break the cycle of child labour</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Report Section -->
+    <!-- <section class="report-section" id="report">
+        <h2>Report Child Labour & Get Support</h2>
+        <p>If you witness child labour or need immediate help, these resources are available 24/7</p> -->
+
+        <!-- <div class="helpline-grid">
+            <div class="helpline-card">
+                <div class="helpline-header">
+                    <h3>National Child Helpline</h3>
+                    <span class="helpline-number">1098</span>
+                </div>
+                <p>24/7 toll-free helpline for child protection and emergency services</p>
+                <button class="call-button">📞 Call 1098</button>
+            </div> -->
+
+            <!-- <div class="helpline-card">
+                <div class="helpline-header">
+                    <h3>Women and Child Helpline</h3>
+                    <span class="helpline-number">181</span>
+                </div>
+                <p>Support for women and children in distress</p>
+                <button class="call-button">📞 Call 181</button>
+            </div> -->
+
+            <!-- <div class="helpline-card">
+                <div class="helpline-header">
+                    <h3>Police Emergency</h3>
+                    <span class="helpline-number">100</span>
+                </div>
+                <p>Emergency police assistance</p>
+                <button class="call-button">📞 Call 100</button>
+            </div> -->
+
+            <!-- <div class="helpline-card">
+                <div class="helpline-header">
+                    <h3>Child Labour Complaint</h3>
+                    <span class="helpline-number">1800-123-9991</span>
+                </div>
+                <p>Report cases of child labour directly</p>
+                <button class="call-button">📞 Call 1800-123-9991</button>
+            </div>
+        </div> -->
+
+        <!-- <div class="emergency-alert">
+            <h3>⚠️ Emergency Situations</h3>
+            <p>If a child is in immediate danger or being exploited, call the emergency numbers immediately. Your quick action can save a child's life and future.</p>
+            <p class="highlight">Remember: Reporting child labour is not just a right, it's a responsibility.</p>
+        </div>
+    </section> -->
+
+    <!-- Social Welfare Programs -->
+    <section class="welfare-section">
+        <h2>Social Welfare Programs</h2>
+        <p>Government initiatives supporting children's education and family welfare</p>
+
+        <div class="program-grid">
+            <div class="program-card">
+                <h3>Midday Meal Scheme</h3>
+                <p>Free nutritious meals for children in government schools</p>
+                <div class="program-details">
+                    <h4>Eligibility:</h4>
+                    <p>Children enrolled in government and aided schools</p>
+                    <h4>Benefits:</h4>
+                    <p>Improved nutrition and school attendance</p>
+                </div>
+                <button class="learn-more-btn">🔗 Learn More</button>
+            </div>
+
+            <div class="program-card">
+                <h3>Right to Education Act</h3>
+                <p>Free and compulsory education for children aged 6-14</p>
+                <div class="program-details">
+                    <h4>Eligibility:</h4>
+                    <p>All children in the age group of 6-14 years</p>
+                    <h4>Benefits:</h4>
+                    <p>Free education, books, uniforms, and infrastructure</p>
+                </div>
+                <button class="learn-more-btn">🔗 Learn More</button>
+            </div>
+
+            <div class="program-card">
+                <h3>Integrated Child Development Services (ICDS)</h3>
+                <p>Health, nutrition and education services for children under 6</p>
+                <div class="program-details">
+                    <h4>Eligibility:</h4>
+                    <p>Children below 6 years and pregnant/lactating mothers</p>
+                    <h4>Benefits:</h4>
+                    <p>Nutrition, health checkups, preschool education</p>
+                </div>
+                <button class="learn-more-btn">🔗 Learn More</button>
+            </div>
+
+            <div class="program-card">
+                <h3>Scholarship Programs</h3>
+                <p>Financial assistance for education of underprivileged children</p>
+                <div class="program-details">
+                    <h4>Eligibility:</h4>
+                    <p>Children from economically weaker sections</p>
+                    <h4>Benefits:</h4>
+                    <p>Educational expenses, tuition fees, books</p>
+                </div>
+                <button class="learn-more-btn">🔗 Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits of Education -->
+    <section class="benefits-section">
+        <h2>Benefits of Education for Children</h2>
+        <p>Education is the most powerful tool to break the cycle of poverty and ensure children have bright, secure futures.</p>
+
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">💡</div>
+                <h3>Cognitive Development</h3>
+                <p>Education enhances critical thinking and problem-solving abilities</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">👥</div>
+                <h3>Social Skills</h3>
+                <p>School environment develops communication and teamwork skills</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">🎓</div>
+                <h3>Future Opportunities</h3>
+                <p>Education opens doors to better career prospects and higher income</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">❤️</div>
+                <h3>Health Awareness</h3>
+                <p>Educated children make better health and lifestyle choices</p>
+            </div>
+        </div>
+
+        <div class="impact-section">
+            <h3>Long-term Impact</h3>
+            <p>Studies show that each additional year of schooling increases individual earnings by 10-13% and contributes significantly to national economic growth.</p>
+            <div class="impact-stats">
+                <div class="stat-item">
+                    <h4>2.2x</h4>
+                    <p>Higher lifetime earnings</p>
+                </div>
+                <div class="stat-item">
+                    <h4>50%</h4>
+                    <p>Reduction in poverty risk</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Resources -->
+    <section class="resources-section">
+        <h2>Additional Resources</h2>
+        <p>Learn more about child rights and protection through these trusted sources</p>
+
+        <div class="resources-grid">
+            <div class="resource-card">
+                <h3>📚 Educational Resources</h3>
+                <ul class="resource-links">
+                    <li><a href="#">🔗 UNICEF Child Rights Guide</a></li>
+                    <li><a href="#">🔗 Save the Children Resources</a></li>
+                    <li><a href="#">🔗 Child Labour Prevention Guide</a></li>
+                </ul>
+            </div>
+
+            <div class="resource-card">
+                <h3>⚖️ Legal Support</h3>
+                <ul class="resource-links">
+                    <li><a href="#">🔗 Legal Aid Services</a></li>
+                    <li><a href="#">🔗 Child Protection Laws</a></li>
+                    <li><a href="#">🔗 File a Complaint</a></li>
+                </ul>
+            </div>
+
+            <div class="resource-card">
+                <h3>👥 Support Services</h3>
+                <ul class="resource-links">
+                    <li><a href="#">🔗 Counseling Services</a></li>
+                    <li><a href="#">🔗 Rehabilitation Programs</a></li>
+                    <li><a href="#">🔗 Community Support Groups</a></li>
+                </ul>
+            </div>
+
+            <div class="resource-card">
+                <h3>🌐 Government Portals</h3>
+                <ul class="resource-links">
+                    <li><a href="#">🔗 National Child Rights Commission</a></li>
+                    <li><a href="#">🔗 Ministry of Women and Child Development</a></li>
+                    <li><a href="#">🔗 Child Welfare Committee</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- footer -->
+     <footer>
+        <div class="footer-content">
+            <div class="footer-about">
+                <h3>ChildProtect</h3>
+                <p style="color: #666;">Empowering Parents, Protecting Children</p>
+                <p>Together, we can create a future where every child has the right to education and a safe childhood. Join our mission to end child labour through skill-based employment opportunities for parents.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#parents">For Parents</a></li>
+                    <li><a href="#ngos">For NGOs/Employers</a></li>
+                    <li><a href="#protection">Child Protection</a></li>
+                    <li><a href="#report">Report Incident</a></li>
+                    <li><a href="#partners">Our Partners</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Data Security & Privacy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-emergency">
+                <h4>Emergency</h4>
+                <p><strong>Child Helpline: 1098</strong></p>
+                <p>Email: contact@childprotect.org</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 ChildProtect. All rights reserved. Building a world free from child labour.</p>
+        </div>
+    </footer>
+</body>
+</html>

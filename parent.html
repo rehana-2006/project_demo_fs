@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job4Hope - Parent Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8c0ff 0%, #f0e6d6 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 80px;
+            background: #f8f9fc;
+            padding: 30px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .sidebar-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: #8b9dc3;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 18px;
+        }
+
+        .sidebar-icon:hover {
+            background: #e8ecf4;
+        }
+
+        .sidebar-icon.active {
+            background: #4d7cfe;
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 40px 50px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .welcome p {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: #f7fafc;
+            border-radius: 10px;
+            width: 250px;
+        }
+
+        .search-box i {
+            color: #cbd5e0;
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            outline: none;
+            color: #2d3748;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        .search-box input::placeholder {
+            color: #a0aec0;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #a0aec0;
+            font-size: 18px;
+        }
+
+        .profile-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: pointer;
+        }
+
+        .banner {
+            height: 120px;
+            background: linear-gradient(135deg, #d4e4f7 0%, #f5ead6 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .profile-details h2 {
+            font-size: 22px;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        .profile-details p {
+            color: #a0aec0;
+            font-size: 14px;
+        }
+
+        .edit-btn {
+            padding: 12px 30px;
+            background: #4d7cfe;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #3d6cee;
+            transform: translateY(-2px);
+        }
+
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #2d3748;
+            background: #f7fafc;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #4d7cfe;
+            background: white;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0aec0' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+
+        .skills-section h3 {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: #f7fafc;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .skill-icon {
+            width: 40px;
+            height: 40px;
+            background: #dbeafe;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .skill-info p:first-child {
+            color: #2d3748;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .skill-info p:last-child {
+            color: #a0aec0;
+            font-size: 13px;
+        }
+
+        .add-skill-btn {
+            color: #4d7cfe;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            padding: 10px 15px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .add-skill-btn:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                flex-direction: row;
+                padding: 20px;
+            }
+
+            .main-content {
+                padding: 30px 20px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .search-box {
+                flex: 1;
+            }
+
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .edit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="sidebar-icon active">
+                <i class="fas fa-th"></i>
+            </div>
+            <div class="sidebar-icon">
+                <i class="far fa-clock"></i>
+            </div>
+            <div class="sidebar-icon">
+                <i class="far fa-user"></i>
+            </div>
+            <div class="sidebar-icon">
+                <i class="far fa-comment"></i>
+            </div>
+            <div class="sidebar-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <div class="welcome">
+                    <h1>Welcome, Priya</h1>
+                    <p>Monday, November 03, 2025</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search">
+                    </div>
+                    <div class="notification-icon">
+                        <i class="far fa-bell"></i>
+                    </div>
+                    <div class="profile-avatar"></div>
+                </div>
+            </div>
+
+            <div class="banner"></div>
+
+            <div class="profile-section">
+                <div class="profile-info">
+                    <div class="profile-pic">PS</div>
+                    <div class="profile-details">
+                        <h2>Priya Sharma</h2>
+                        <p>priya.sharma@email.com</p>
+                    </div>
+                </div>
+                <button class="edit-btn">Edit Profile</button>
+            </div>
+
+            <div class="form-container">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value="Priya Sharma">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" value="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label>Experience</label>
+                    <select>
+                        <option>5 years</option>
+                        <option>1-2 years</option>
+                        <option>3-4 years</option>
+                        <option>5+ years</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <select>
+                        <option>Mumbai, Maharashtra</option>
+                        <option>Delhi, India</option>
+                        <option>Bangalore, Karnataka</option>
+                        <option>Pune, Maharashtra</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Preferred Work Type</label>
+                    <select>
+                        <option>Monthly</option>
+                        <option>Daily</option>
+                        <option>Weekly</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select>
+                        <option>Daily, Weekly</option>
+                        <option>Daily</option>
+                        <option>Weekly</option>
+                        <option>Monthly</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="skills-section">
+                <h3>My Skills</h3>
+                <div class="skill-item">
+                    <div class="skill-icon">🍳</div>
+                    <div class="skill-info">
+                        <p>Cooking</p>
+                        <p>Primary Skill</p>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🧹</div>
+                    <div class="skill-info">
+                        <p>Cleaning</p>
+                        <p>Additional Skill</p>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">👶</div>
+                    <div class="skill-info">
+                        <p>Childcare</p>
+                        <p>Additional Skill</p>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">📚</div>
+                    <div class="skill-info">
+                        <p>Teaching</p>
+                        <p>Additional Skill</p>
+                    </div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🍽️</div>
+                    <div class="skill-info">
+                        <p>Food Service</p>
+                        <p>Additional Skill</p>
+                    </div>
+                </div>
+                <button class="add-skill-btn">+ Add New Skill</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

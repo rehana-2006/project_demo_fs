@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildProtect - Report Incident</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f4f8;
+            color: #2d3748;
+        }
+
+        .navbar {
+            background: white;
+            padding: 1rem 3rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: #1a202c;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+        }
+
+        .brand-info h2 {
+            font-size: 1.5rem;
+            color: #1a202c;
+        }
+
+        .brand-info p {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #4a5568;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #16191e;
+        }
+
+        .btn-login {
+            color: #2d3748 !important;
+            font-weight: 500;
+        }
+
+        .btn-register {
+            background: #1a202c;
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .emergency-alert {
+            background: #fff5f5;
+            border: 1px solid #feb2b2;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .emergency-alert .icon {
+            font-size: 1.5rem;
+        }
+
+        .emergency-content p {
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+
+        .emergency-content .helpline {
+            color: #c53030;
+            font-weight: 600;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .shield-icon {
+            width: 100px;
+            height: 100px;
+            background: #1a202c;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a202c;
+        }
+
+        .hero-section p {
+            color: #718096;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .info-box {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-box h3 {
+            color: #2c5282;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            color: #2c5282;
+        }
+
+        .info-box li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .info-box li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .form-section h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-section .subtitle {
+            color: #718096;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #2d3748;
+        }
+
+        .required {
+            color: #e53e3e;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #f7fafc;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4299e1;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .char-count {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            margin-top: 0.25rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .urgency-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .urgency-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .urgency-option input[type="radio"] {
+            width: auto;
+        }
+
+        .urgency-high { color: #c53030; font-weight: 500; }
+        .urgency-medium { color: #dd6b20; font-weight: 500; }
+        .urgency-low { color: #d69e2e; font-weight: 500; }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+
+        .info-text {
+            background: #f7fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .btn-clear {
+            background: white;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-clear:hover {
+            background: #f7fafc;
+        }
+
+        .btn-submit {
+            background: #1a202c;
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: #2d3748;
+        }
+
+        .services-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .service-card.blue {
+            background: #ebf8ff;
+            border: 1px solid #90cdf4;
+        }
+
+        .service-card.green {
+            background: #f0fff4;
+            border: 1px solid #9ae6b4;
+        }
+
+        .service-card.purple {
+            background: #faf5ff;
+            border: 1px solid #d6bcfa;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card.blue .service-icon { color: #3182ce; }
+        .service-card.green .service-icon { color: #38a169; }
+        .service-card.purple .service-icon { color: #805ad5; }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card .number {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: #3182ce;
+        }
+
+        .service-card p {
+            color: #718096;
+            margin-top: 0.5rem;
+        }
+
+        .footer {
+            background: white;
+            margin-top: 4rem;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-about {
+            max-width: 350px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo .logo {
+            width: 40px;
+            height: 40px;
+            font-size: 1.25rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.25rem;
+        }
+
+        .footer-about p {
+            color: #718096;
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            text-decoration: none;
+            color: #718096;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #2d3748;
+        }
+
+        .footer-emergency {
+            color: #2d3748;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem 0;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .services-section {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-section">
+            <div class="logo">♥</div>
+            <div class="brand-info">
+                <h2>ChildProtect</h2>
+                <p>Empowering Parents, Protecting Children</p>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">For Parents</a></li>
+            <li><a href="#">For NGOs/Employers</a></li>
+            <li><a href="#">Child Protection</a></li>
+            <li><a href="#">Report Incident</a></li>
+            <li><a href="#">Our Partners</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#" class="btn-login">Login</a></li>
+            <li><a href="#" class="btn-register">Register</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="emergency-alert">
+            <div class="icon">⚠️</div>
+            <div class="emergency-content">
+                <strong>Emergency?</strong>
+                <p>If a child is in immediate danger, please call the</p>
+                <p><span class="helpline">Child Helpline: 2006</span><br>or local police: 000</p>
+            </div>
+        </div>
+
+        <div class="hero-section">
+            <div class="shield-icon">🛡️</div>
+            <h1>Report Child Labor Incident</h1>
+            <p>Your report helps us protect children from exploitation. All reports are taken seriously and handled confidentially. You can choose to remain anonymous.</p>
+        </div>
+
+        <div class="info-box">
+            <h3>ℹ️ Your report is confidential and will be used to:</h3>
+            <ul>
+                <li>Investigate the incident and protect the child</li>
+                <li>Coordinate with authorities and NGOs</li>
+                <li>Provide support to affected families</li>
+                <li>Take legal action if necessary</li>
+            </ul>
+        </div>
+
+        <div class="form-section">
+            <h2>Incident Details</h2>
+            <p class="subtitle">Please provide as much information as possible to help us respond effectively</p>
+
+            <form>
+                <div class="form-group">
+                    <label>Type of Incident <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Select incident type</option>
+                        <option>Child Labor</option>
+                        <option>Hazardous Work</option>
+                        <option>Trafficking</option>
+                        <option>Exploitation</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Description <span class="required">*</span></label>
+                    <textarea placeholder="Please describe what you witnessed or know about the situation. Include details like the type of work, working conditions, and any concerns about the child's safety..." required></textarea>
+                    <div class="char-count">Minimum 20 characters. Current: 0</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location/Address <span class="required">*</span></label>
+                        <input type="text" placeholder="Street, area, landmark" required>
+                    </div>
+                    <div class="form-group">
+                        <label>District/City</label>
+                        <input type="text" placeholder="Enter district or city">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>State/Union Territory <span class="required">*</span></label>
+                    <select required>
+                        <option value="">Select state</option>
+                        <option>Andhra Pradesh</option>
+                        <option>Karnataka</option>
+                        <option>Maharashtra</option>
+                        <option>Tamil Nadu</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date of Incident</label>
+                        <input type="text" placeholder="dd-mm-yyyy">
+                    </div>
+                    <div class="form-group">
+                        <label>Approximate Time</label>
+                        <input type="text" placeholder="--:--">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Urgency Level <span class="required">*</span></label>
+                    <div class="urgency-options">
+                        <div class="urgency-option">
+                            <input type="radio" name="urgency" value="high" id="high">
+                            <label for="high"><span class="urgency-high">High</span> - Child is in immediate danger or severe distress</label>
+                        </div>
+                        <div class="urgency-option">
+                            <input type="radio" name="urgency" value="medium" id="medium">
+                            <label for="medium"><span class="urgency-medium">Medium</span> - Concerning situation requiring investigation</label>
+                        </div>
+                        <div class="urgency-option">
+                            <input type="radio" name="urgency" value="low" id="low">
+                            <label for="low"><span class="urgency-low">Low</span> - General concern or inquiry</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Approximate Age of Child(ren)</label>
+                        <input type="text" placeholder="e.g., 10-12 years">
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Children Involved</label>
+                        <input type="text" placeholder="e.g., 1, 2, 5">
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="anonymous">
+                    <label for="anonymous"><strong>Report anonymously (Your identity will not be shared)</strong></label>
+                </div>
+
+                <div class="info-text">
+                    Providing your contact information helps us follow up and gather additional details if needed.
+                </div>
+
+                <div class="form-group">
+                    <label>Your Name <span class="required">*</span></label>
+                    <input type="text" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" placeholder="+91">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="your.email@example.com">
+                    </div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confirm" required>
+                    <label for="confirm">I understand that this report will be used to protect children and may be shared with relevant authorities, NGOs, and child protection services. I confirm that the information provided is accurate to the best of my knowledge.</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-clear">Clear Form</button>
+                    <button type="submit" class="btn btn-submit">Submit Report</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="services-section">
+            <div class="service-card blue">
+                <div class="service-icon">📞</div>
+                <h3>Child Helpline</h3>
+                <div class="number">1098</div>
+                <p>24/7 emergency hotline</p>
+            </div>
+            <div class="service-card green">
+                <div class="service-icon">🛡️</div>
+                <h3>Child Protection</h3>
+                <p>We work with local authorities and NGOs to ensure every child is safe</p>
+            </div>
+            <div class="service-card purple">
+                <div class="service-icon">⚠️</div>
+                <h3>Emergency Services</h3>
+                <p>Police: 100<br>Women Helpline: 181</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <div class="logo">♥</div>
+                    <div>
+                        <h3>ChildProtect</h3>
+                        <p style="margin: 0; font-size: 0.85rem;">Empowering Parents, Protecting Children</p>
+                    </div>
+                </div>
+                <p>Together, we can create a future where every child has the right to education and a safe childhood. Join our mission to end child labour through skill-based employment opportunities for parents.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Parents</a></li>
+                    <li><a href="#">Hiring team</a></li>
+                    <li><a href="#">Child Protection</a></li>
+                    <li><a href="#">Report </a></li>
+                    <li><a href="#">Partners</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Data Security & Privacy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Emergency</h4>
+                <ul class="footer-emergency">
+                    <li>Child Helpline: <strong>2006</strong></li>
+                    <li>Email: <a href="mailto:contact@childprotect.org">contact@childprotect.org</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2024 ChildProtect. All rights reserved. Building a world free from child labour.
+        </div>
+    </footer>
+</body>
+</html>

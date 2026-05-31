@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChildProtect - For NGOs/Employers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f3ff;
+        }
+
+        header {
+            background-color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #000;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-size: 1.3rem;
+            color: #1a1a1a;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            background-color: transparent;
+            color: #333;
+        }
+
+        .btn-register {
+            background-color: #000;
+            color: white;
+        }
+
+        .btn-register:hover {
+            background-color: #333;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem 3rem;
+            background: linear-gradient(135deg, #f5f3ff 0%, #e9e5ff 100%);
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-primary {
+            background-color: #000;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #333;
+        }
+
+        .tabs {
+            display: flex;
+            background-color: white;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background-color: #f5f5f5;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background-color: white;
+            border-bottom: 3px solid #000;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 3rem;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .form-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        input, select, textarea {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: #f9f9f9;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            background-color: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .btn-publish {
+            width: 100%;
+            padding: 1.2rem;
+            background-color: #000;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 2rem;
+        }
+
+        .btn-publish:hover {
+            background-color: #333;
+        }
+
+        .listings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .listings-header h3 {
+            font-size: 1.8rem;
+        }
+
+        .btn-new {
+            padding: 0.8rem 1.5rem;
+            background-color: #000;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .job-card {
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 1.5rem;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .job-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-closed {
+            background-color: #f3f4f6;
+            color: #6b7280;
+        }
+
+        .job-details {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .detail-item h4 {
+            font-size: 0.85rem;
+            color: #666;
+            font-weight: normal;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-item p {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .skills-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .skill-tag {
+            padding: 0.4rem 0.8rem;
+            background-color: #f3f4f6;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-action {
+            padding: 0.6rem 1.2rem;
+            border: 1px solid #ddd;
+            background-color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn-action:hover {
+            background-color: #f9f9f9;
+        }
+
+        .btn-delete {
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        .btn-delete:hover {
+            background-color: #fee2e2;
+        }
+
+        .profile-section {
+            margin-bottom: 3rem;
+        }
+
+        .profile-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e5e5e5;
+        }
+
+        .profile-logo {
+            width: 120px;
+            height: 120px;
+            background-color: #000;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-tagline {
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .profile-meta {
+            display: flex;
+            gap: 2rem;
+            color: #666;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-item h4 {
+            color: #666;
+            font-size: 0.9rem;
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-item p {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: #f9fafb;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-brand p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+            line-height: 2;
+            display: block;
+        }
+
+        .footer-links a:hover {
+            color: #6366f1;
+        }
+
+        .emergency-info {
+            margin-top: 1.5rem;
+        }
+
+        .emergency-info p {
+            margin: 0.5rem 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e5e5;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-icon">❤️</div>
+                <div class="logo-text">
+                    <h1>ChildProtect</h1>
+                    <p>Empowering Parents, Protecting Children</p>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">For Parents</a></li>
+                <li><a href="#">For NGOs/Employers</a></li>
+                <li><a href="#">Child Protection</a></li>
+                <li><a href="#">Report Incident</a></li>
+                <li><a href="#">Our Partners</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#" class="btn btn-login">Login</a>
+                <a href="#" class="btn btn-register">Register</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Connect with Skilled Parents, Empower Communities</h2>
+        <p>Post your job opportunities and projects to reach parents eager for work, contributing to the fight against child labour.</p>
+        <a href="#" class="btn-primary">
+            📋 Register Your Organisation
+        </a>
+    </section>
+
+    <div class="tabs">
+        <button class="tab active" data-page="post">
+            ➕ Post a Job
+        </button>
+        <button class="tab" data-page="listings">
+            📋 My Listings
+        </button>
+        <button class="tab" data-page="profile">
+            👥 Organization Profile
+        </button>
+    </div>
+
+    <div class="content-wrapper">
+        <div id="post" class="page active">
+            <div class="form-section">
+                <h3>Post a New Opportunity</h3>
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="job-title">Job Title</label>
+                            <input type="text" id="job-title" placeholder="e.g., Community Kitchen Cook">
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="City, State">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Detailed Description</label>
+                        <textarea id="description" placeholder="Describe the job responsibilities, requirements, and any other relevant details..."></textarea>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="work-type">Work Type</label>
+                            <select id="work-type">
+                                <option value="">Select work type</option>
+                                <option value="daily">Daily</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="monthly">Monthly</option>
+                                <option value="contract">Contract</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="wages">Estimated Wages/Compensation</label>
+                            <input type="text" id="wages" placeholder="e.g., ₹500/day or ₹15,000/month">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact">Contact Person</label>
+                            <input type="text" id="contact" placeholder="Name for applicant contact">
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="start-date">Start Date</label>
+                            <input type="text" id="start-date" placeholder="dd-mm-yyyy">
+                        </div>
+                        <div class="form-group">
+                            <label for="end-date">End Date (if applicable)</label>
+                            <input type="text" id="end-date" placeholder="dd-mm-yyyy">
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Required Skills</label>
+                        <div class="skills-grid">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="cooking">
+                                Cooking
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="tailoring">
+                                Tailoring
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="cleaning">
+                                Cleaning
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="domestic">
+                                Domestic Work
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="construction">
+                                Construction
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="gardening">
+                                Gardening
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="teaching">
+                                Teaching
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="childcare">
+                                Childcare
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="food-service">
+                                Food Service
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="skill" value="handicrafts">
+                                Handicrafts
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-publish">Publish Listing</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="listings" class="page">
+            <div class="listings-header">
+                <h3>My Job Listings</h3>
+                <button class="btn-new">+ New Listing</button>
+            </div>
+
+            <div class="job-card">
+                <span class="status-badge status-active">Active</span>
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">Community Kitchen Cook</h3>
+                        <div class="job-meta">
+                            <span>📍 Mumbai, Maharashtra</span>
+                            <span>📅 Posted 2024-01-10</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <div class="detail-item">
+                        <h4>Work Type</h4>
+                        <p>Monthly</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Wage</h4>
+                        <p>₹15,000/month</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Applicants</h4>
+                        <p>👥 12</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Skills Required</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Cooking</span>
+                            <span class="skill-tag">Food Safety</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-actions">
+                    <button class="btn-action">👁️ View Applicants</button>
+                    <button class="btn-action">✏️ Edit</button>
+                    <button class="btn-action">Close Listing</button>
+                    <button class="btn-action btn-delete">🗑️ Delete</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <span class="status-badge status-active">Active</span>
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">Tailoring Trainer</h3>
+                        <div class="job-meta">
+                            <span>📍 Delhi, India</span>
+                            <span>📅 Posted 2024-01-08</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <div class="detail-item">
+                        <h4>Work Type</h4>
+                        <p>Weekly</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Wage</h4>
+                        <p>₹8,000/month</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Applicants</h4>
+                        <p>👥 7</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Skills Required</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Tailoring</span>
+                            <span class="skill-tag">Teaching</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-actions">
+                    <button class="btn-action">👁️ View Applicants</button>
+                    <button class="btn-action">✏️ Edit</button>
+                    <button class="btn-action">Close Listing</button>
+                    <button class="btn-action btn-delete">🗑️ Delete</button>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <span class="status-badge status-closed">Closed</span>
+                <div class="job-header">
+                    <div>
+                        <h3 class="job-title">Cleaning Services</h3>
+                        <div class="job-meta">
+                            <span>📍 Pune, Maharashtra</span>
+                            <span>📅 Posted 2024-01-05</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-details">
+                    <div class="detail-item">
+                        <h4>Work Type</h4>
+                        <p>Daily</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Wage</h4>
+                        <p>₹500/day</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Applicants</h4>
+                        <p>👥 15</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Skills Required</h4>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Cleaning</span>
+                            <span class="skill-tag">Organization</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-actions">
+                    <button class="btn-action">👁️ View Applicants</button>
+                    <button class="btn-action">✏️ Edit</button>
+                    <button class="btn-action btn-delete">🗑️ Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="profile" class="page">
+            <div class="profile-section">
+                <div class="profile-header">
+                    <div class="profile-logo">❤️</div>
+                    <div class="profile-info">
+                        <h2>ChildProtect Foundation</h2>
+                        <p class="profile-tagline">Empowering Parents, Protecting Children</p>
+                        <div class="profile-meta">
+                            <span>📍 Mumbai, Maharashtra</span>
+                            <span>🏢 Non-Profit Organization</span>
+                            <span>📅 Member since 2023</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: 1rem;">About Us</h3>
+                    <p style="color: #666; line-height: 1.8;">
+                        Together, we can create a future where every child has the right to education and a safe childhood. 
+                        Join our mission to end child labour through skill-based employment opportunities for parents. 
+                        We work with communities across India to provide sustainable livelihood options that keep children in school.
+                    </p>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>Organization Type</h4>
+                        <p>Registered NGO</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Registration Number</h4>
+                        <p>NGO/2023/MH/12345</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Contact Email</h4>
+                        <p>contact@childprotect.org</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Phone</h4>
+                        <p>+91 98765 43210</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Website</h4>
+                        <p>www.childprotect.org</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Active Job Listings</h4>
+                        <p>2 Opportunities</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn-publish">Edit Profile</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom: 1rem;">
+                    <div class="logo-icon">❤️</div>
+                    <div class="logo-text">
+                        <h3>ChildProtect</h3>
+                        <p>Empowering Parents, Protecting Children</p>
+                    </div>
+                </div>
+                <p>Together, we can create a future where every child has the right to education and a safe childhood. Join our mission to end child labour through skill-based employment opportunities for parents.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">For Parents</a></li>
+                    <li><a href="#">For NGOs/Employers</a></li>
+                    <li><a href="#">Child Protection</a></li>
+                    <li><a href="#">Report Incident</a></li>
+                    <li><a href="#">Our Partners</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Data Security & Privacy</a></li>
+                </ul>
+                <div class="emergency-info">
+                    <h4>Emergency</h4>
+                    <p><strong>Child Helpline: 1098</strong></p>
+                    <p>Email: contact@childprotect.org</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2024 ChildProtect. All rights reserved. Building a world free from child labour.</p>
+        </div>
+    </footer>
+
+    <script>
+        const tabs = document.querySelectorAll('.tab');
+        const pages = document.querySelectorAll('.page');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                pages.forEach(p => p.classList.remove('active'));
+                
+                tab.classList.add('active');
+                const pageId = tab.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+            });
+        });
+
+        const btnNew = document.querySelector('.btn-new');
+        if (btnNew) {
+            btnNew.addEventListener('click', () => {
+                tabs[0].click();
